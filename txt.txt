@@ -1,5 +1,4 @@
 txt.txt
-[
   {
     "remarks": "🇷🇺 Россия | Умный (Без .RU)",
     "log": {
@@ -154,6 +153,3 @@ txt.txt
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
-              ]
-            }
-          ]
