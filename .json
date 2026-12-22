@@ -68,12 +68,13 @@
             "settings": {
                 "vnext": [
                     {
-                        "address": "1907f0t.pl14.hopnode.icu",
-                        "port": 443,
+                        "address": "155.212.215.147",
+                        "port": 18443,
                         "users": [
                             {
                                 "encryption": "none",
-                                "id": "2fd63417-41cd-49a4-837f-19b897ac218f",
+                                "flow": "xtls-rprx-vision",
+                                "id": "fbd2f0a8-de6f-4ec5-8aa0-8baccfb5f040",
                                 "level": 8,
                                 "security": "auto"
                             }
@@ -84,10 +85,10 @@
             "streamSettings": {
                 "network": "tcp",
                 "realitySettings": {
-                    "fingerprint": "firefox",
-                    "publicKey": "N4reaIrvthnhHKlvFBOOzwmGl9nUVG-TKbaINVlKWXc",
-                    "serverName": "1907f0t.pl14.hopnode.icu",
-                    "shortId": "a617e095283c19d1",
+                    "fingerprint": "edge",
+                    "publicKey": "6wEcjCOgl-LIN9otQ_UJgRQYLFlnKTEjdYnnqjj5cRY",
+                    "serverName": "wf8.sondore.com",
+                    "shortId": "911debda80e7b51b",
                     "show": false,
                     "spiderX": "/"
                 },
@@ -137,7 +138,7 @@
             "statsOutboundUplink": true
         }
     },
-    "remarks": "🇲🇹 [VL] Мальта #6138 | РосТуннель t.me/rjsxrd",
+    "remarks": "🇩🇪 Германия | 🔗 Каскад [#РКП]",
     "routing": {
         "domainStrategy": "IPIfNonMatch",
         "rules": [
