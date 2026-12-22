@@ -1,1 +1,2 @@
 vpn.txt
+https://raw.githubusercontent.com/Imvpn228/vpn2.json/refs/heads/main/.json
