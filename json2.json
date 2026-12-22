@@ -137,7 +137,7 @@
             "statsOutboundUplink": true
         }
     },
-    "remarks": "🇵🇱 Польша | 🔗 Каскад [#РКП]",
+    "remarks": "🇵🇱 даня лох [#РКП]",
     "routing": {
         "domainStrategy": "IPIfNonMatch",
         "rules": [
