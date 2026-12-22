@@ -1,3 +1,2 @@
 txt.txt
-https://raw.githubusercontent.com/Imvpn228/vpn2.json/refs/heads/main/txt.txt
-.....
+thubusercontent.com/Imvpn228/vpn2.json/refs/heads/main/txt.txt
