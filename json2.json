@@ -1254,7 +1254,7 @@
       "statsOutboundUplink": true
     }
   },
-  "remarks": "🇷🇺 Российские сайты напрямую",
+  "remarks": "🇷🇺 вайбкод 6",
   "routing": {
     "domainStrategy": "IPIfNonMatch",
     "rules": [
