@@ -337,7 +337,7 @@
       "statsOutboundUplink": true
     }
   },
-  "remarks": "🇷🇺 Россия [Белый список]",
+  "remarks": "вайбкод 2",
   "routing": {
     "domainStrategy": "IPIfNonMatch",
     "rules": [
@@ -501,7 +501,7 @@
       "statsOutboundUplink": true
     }
   },
-  "remarks": "вайбкод 4",
+  "remarks": "вайбкод 3",
   "routing": {
     "domainStrategy": "IPIfNonMatch",
     "rules": [
@@ -753,7 +753,7 @@
             "statsOutboundUplink": true
         }
     },
-    "remarks": "🇷🇺 РФ — белый список 1",
+    "remarks": "вайбкод 4",
     "routing": {
         "domainStrategy": "IPIfNonMatch",
         "rules": [
