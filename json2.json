@@ -1095,5 +1095,61 @@
     ]
   },
   "stats": {}
+},
+
+"routing": {
+  "domainStrategy": "IPIfNonMatch",
+  "rules": [
+    {
+      "inboundTag": ["metrics_in"],
+      "outboundTag": "metrics_out"
+    },
+    {
+      "domain": [
+        "domain:ru",
+        "domain:su",
+        "domain:xn--p1ai",
+        "domain:yandex",
+        "domain:vk.com",
+        "domain:vk.ru",
+        "domain:mail.ru",
+        "domain:gosuslugi.ru",
+        "domain:sberbank.ru",
+        "domain:tinkoff.ru",
+        "domain:ozon.ru",
+        "domain:wildberries.ru",
+        "domain:avito.ru"
+      ],
+      "outboundTag": "direct"
+    },
+    {
+      "ip": [
+        "127.0.0.0/8",
+        "10.0.0.0/8",
+        "172.16.0.0/12",
+        "192.168.0.0/16",
+        "169.254.0.0/16",
+        "::1/128",
+        "fc00::/7",
+        "fe80::/10"
+      ],
+      "outboundTag": "direct"
+    },
+    {
+      "ip": ["77.88.8.8"],
+      "port": "53",
+      "outboundTag": "direct"
+    },
+    {
+      "ip": ["1.1.1.1"],
+      "port": "53",
+      "outboundTag": "proxy"
+    },
+    {
+      "inboundTag": ["socks"],
+      "port": "53",
+      "outboundTag": "proxy"
+    }
+  ]
 }
 ]
