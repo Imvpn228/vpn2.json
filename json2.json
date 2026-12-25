@@ -1,10 +1,16 @@
 [
 {
+  "remarks":"вайбкод 1 [обновленный] ",
+  "log": {
+    "loglevel": "warning",
+    "dnsLog": false
+  },
   "dns": {
     "hosts": {
       "domain:googleapis.cn": "googleapis.com"
     },
-    "queryStrategy": "UseIPv4",
+    "queryStrategy": "UseIP",
+    "disableCache": false,
     "servers": [
       "1.1.1.1",
       "8.8.8.8"
@@ -21,47 +27,37 @@
         "userLevel": 8
       },
       "sniffing": {
+        "enabled": true,
         "destOverride": [
           "http",
           "tls",
           "quic"
         ],
-        "enabled": true,
-        "metadataOnly": false,
-        "routeOnly": false
+        "metadataOnly": false
       },
       "tag": "socks"
-    },
-    {
-      "listen": "127.0.0.1",
-      "port": 11111,
-      "protocol": "dokodemo-door",
-      "settings": {
-        "address": "127.0.0.1",
-        "network": "tcp"
-      },
-      "tag": "metrics_in"
     }
   ],
-  "log": {
-    "loglevel": "warning"
-  },
-  "metrics": {
-    "tag": "metrics_out"
-  },
   "outbounds": [
     {
       "protocol": "vless",
+      "tag": "proxy",
+      "mux": {
+        "enabled": false,
+        "concurrency": -1,
+        "xudpConcurrency": 8,
+        "xudpProxyUDP443": "reject"
+      },
       "settings": {
         "vnext": [
           {
-            "address": "94.247.134.140",
+            "address": "77.221.150.211",
             "port": 443,
             "users": [
               {
-                "encryption": "none",
+                "id": "cdd21509-9f2a-4835-a40f-448d2b4f1db7",
                 "flow": "xtls-rprx-vision",
-                "id": "7914b0c4-dbef-437c-8034-13f45ea204ea",
+                "encryption": "none",
                 "level": 8,
                 "security": "auto"
               }
@@ -73,56 +69,77 @@
         "network": "tcp",
         "security": "reality",
         "realitySettings": {
+          "serverName": "at-250-c3vg.tunel-to-russia.site",
           "fingerprint": "firefox",
-          "publicKey": "D5whLSfpx0Lwl-1BS0XtYSw9gAXTtX8yJfp3NA-Sxno",
-          "serverName": "kz.aether-runet.top",
-          "shortId": "529c7c2cb6159266",
-          "show": false,
-          "spiderX": "/"
+          "publicKey": "97RQ0UYsE40uwvYGk7KeGmGwJwciMyt1oKNR2He4bVU",
+          "shortId": "6d1aecdbea7a05c5",
+          "spiderX": "/",
+          "show": false
         },
         "tcpSettings": {
           "header": {
             "type": "none"
-          },
-          "acceptProxyProtocol": false
-        },
-        "sockopt": {
-          "tcpFastOpen": true,
-          "tcpKeepAliveIdle": 30,
-          "tcpKeepAliveInterval": 15
+          }
         }
-      },
-      "mux": {
-        "enabled": false
-      },
-      "tag": "proxy"
+      }
     },
     {
       "protocol": "freedom",
+      "tag": "direct",
       "settings": {
-        "domainStrategy": "UseIPv4"
-      },
-      "tag": "direct"
+        "domainStrategy": "UseIP"
+      }
     },
     {
       "protocol": "blackhole",
+      "tag": "block",
       "settings": {
         "response": {
           "type": "http"
         }
-      },
-      "tag": "block"
+      }
     }
   ],
+  "routing": {
+    "domainStrategy": "IPIfNonMatch",
+    "rules": [
+      {
+        "domain": [
+          "localhost",
+          "domain:local",
+          "domain:lan",
+          "domain:ru",
+          "domain:su",
+          "domain:рф",
+          "domain:xn--p1ai"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "ip": [
+          "127.0.0.0/8",
+          "10.0.0.0/8",
+          "172.16.0.0/12",
+          "192.168.0.0/16",
+          "169.254.0.0/16"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "protocol": [
+          "quic"
+        ],
+        "outboundTag": "block"
+      }
+    ]
+  },
   "policy": {
     "levels": {
       "8": {
         "connIdle": 300,
         "downlinkOnly": 1,
         "handshake": 4,
-        "uplinkOnly": 1,
-        "statsUserDownlink": true,
-        "statsUserUplink": true
+        "uplinkOnly": 1
       }
     },
     "system": {
@@ -131,53 +148,6 @@
       "statsOutboundDownlink": true,
       "statsOutboundUplink": true
     }
-  },
-  "remarks":"eu вайбкод 1",
-  "routing": {
-    "domainStrategy": "IPIfNonMatch",
-    "rules": [
-      {
-        "inboundTag": [
-          "metrics_in"
-        ],
-        "outboundTag": "metrics_out"
-      },
-      {
-        "ip": [
-          "127.0.0.0/8",
-          "10.0.0.0/8",
-          "172.16.0.0/12",
-          "192.168.0.0/16",
-          "169.254.0.0/16",
-          "geoip:private"
-        ],
-        "outboundTag": "direct"
-      },
-      {
-        "domain": [
-          "localhost",
-          "domain:localhost",
-          "domain:local",
-          "domain:googleapis.cn"
-        ],
-        "outboundTag": "direct"
-      },
-      {
-        "ip": [
-          "1.1.1.1",
-          "8.8.8.8"
-        ],
-        "port": "53",
-        "outboundTag": "direct"
-      },
-      {
-        "inboundTag": [
-          "socks"
-        ],
-        "port": "53",
-        "outboundTag": "proxy"
-      }
-    ]
   },
   "stats": {}
 },
@@ -819,6 +789,180 @@
           "geosite:private"
         ],
         "outboundTag": "direct"
+      }
+    ]
+  },
+  "stats": {}
+},
+
+
+{
+  "remarks": "🇦🇹 Австрия [#РКП]",
+  "log": {
+    "loglevel": "warning",
+    "dnsLog": false
+  },
+  "dns": {
+    "hosts": {
+      "domain:googleapis.cn": "googleapis.com"
+    },
+    "queryStrategy": "UseIP",
+    "disableCache": false,
+    "servers": [
+      "1.1.1.1",
+      "8.8.8.8"
+    ]
+  },
+  "inbounds": [
+    {
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "auth": "noauth",
+        "udp": true,
+        "userLevel": 8
+      },
+      "sniffing": {
+        "enabled": true,
+        "destOverride": [
+          "http",
+          "tls",
+          "quic"
+        ],
+        "metadataOnly": false
+      },
+      "tag": "socks"
+    },
+    {
+      "listen": "127.0.0.1",
+      "port": 11111,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "address": "127.0.0.1",
+        "port": 11111,
+        "network": "tcp"
+      },
+      "tag": "metrics_in"
+    }
+  ],
+  "metrics": {
+    "tag": "metrics_out"
+  },
+  "outbounds": [
+    {
+      "protocol": "vless",
+      "tag": "proxy",
+      "mux": {
+        "enabled": false,
+        "concurrency": -1,
+        "xudpConcurrency": 8,
+        "xudpProxyUDP443": "reject"
+      },
+      "settings": {
+        "vnext": [
+          {
+            "address": "77.221.150.211",
+            "port": 443,
+            "users": [
+              {
+                "id": "cdd21509-9f2a-4835-a40f-448d2b4f1db7",
+                "flow": "xtls-rprx-vision",
+                "encryption": "none",
+                "level": 8,
+                "security": "auto"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "at-250-c3vg.tunel-to-russia.site",
+          "fingerprint": "firefox",
+          "publicKey": "97RQ0UYsE40uwvYGk7KeGmGwJwciMyt1oKNR2He4bVU",
+          "shortId": "6d1aecdbea7a05c5",
+          "spiderX": "/",
+          "show": false
+        },
+        "tcpSettings": {
+          "header": {
+            "type": "none"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "freedom",
+      "tag": "direct",
+      "settings": {
+        "domainStrategy": "UseIP"
+      }
+    },
+    {
+      "protocol": "blackhole",
+      "tag": "block",
+      "settings": {
+        "response": {
+          "type": "http"
+        }
+      }
+    }
+  ],
+  "policy": {
+    "levels": {
+      "8": {
+        "connIdle": 300,
+        "downlinkOnly": 1,
+        "handshake": 4,
+        "uplinkOnly": 1
+      }
+    },
+    "system": {
+      "statsInboundDownlink": true,
+      "statsInboundUplink": true,
+      "statsOutboundDownlink": true,
+      "statsOutboundUplink": true
+    }
+  },
+  "routing": {
+    "domainStrategy": "IPIfNonMatch",
+    "rules": [
+      {
+        "inboundTag": [
+          "metrics_in"
+        ],
+        "outboundTag": "metrics_out"
+      },
+      {
+        "ip": [
+          "127.0.0.0/8",
+          "10.0.0.0/8",
+          "172.16.0.0/12",
+          "192.168.0.0/16",
+          "169.254.0.0/16"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "domain": [
+          "localhost",
+          "domain:local",
+          "domain:lan"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "port": "53",
+        "outboundTag": "proxy"
+      },
+      {
+        "protocol": [
+          "quic"
+        ],
+        "outboundTag": "block"
       }
     ]
   },
