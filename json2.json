@@ -592,7 +592,7 @@
       "statsOutboundUplink": true
     }
   },
-  "remarks": "🇭🇰 Гонконг [#РКП]",
+  "remarks": "вайбкод 3",
   "routing": {
     "domainStrategy": "IPIfNonMatch",
     "rules": [
@@ -799,7 +799,7 @@
       "statsOutboundUplink": true
     }
   },
-  "remarks": "вайбкод 3",
+  "remarks": "вайбкод 4",
   "routing": {
     "domainStrategy": "IPIfNonMatch",
     "rules": [
