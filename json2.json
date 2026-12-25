@@ -214,28 +214,15 @@
     },
     "queryStrategy": "UseIP",
     "servers": [
-      {
-        "address": "77.88.8.8",
-        "port": 53,
-        "domains": [
-          "domain:ru",
-          "domain:su",
-          "domain:xn--p1ai",
-          "domain:yandex",
-          "domain:vk.com",
-          "domain:vk.ru",
-          "domain:mail.ru",
-          "domain:gosuslugi.ru",
-          "domain:sberbank.ru",
-          "domain:tinkoff.ru",
-          "domain:ozon.ru",
-          "domain:wildberries.ru",
-          "domain:avito.ru"
-        ],
-        "skipFallback": true
-      },
+      "1.1.1.1",
       {
         "address": "1.1.1.1",
+        "domains": [],
+        "port": 53
+      },
+      {
+        "address": "8.8.8.8",
+        "domains": [],
         "port": 53
       }
     ]
@@ -284,21 +271,67 @@
         "xudpConcurrency": 8,
         "xudpProxyUDP443": ""
       },
-      "protocol": "shadowsocks",
+      "protocol": "vless",
       "settings": {
-        "servers": [
+        "vnext": [
           {
-            "address": "31.76.65.253",
-            "level": 1,
-            "method": "chacha20-ietf-poly1305",
-            "ota": false,
-            "password": "wVLeGJNfDXwqQflLCSryq2",
-            "port": 41697
+            "address": "95.163.181.175",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "e725656d-7b0f-4b2d-b1a0-88f88e9c2f1d",
+                "level": 8,
+                "security": "auto"
+              }
+            ]
           }
         ]
       },
       "streamSettings": {
-        "network": "tcp"
+        "network": "xhttp",
+        "security": "tls",
+        "tlsSettings": {
+          "alpn": [
+            "h2",
+            "http/1.1"
+          ],
+          "fingerprint": "firefox",
+          "serverName": "zxg0ge.txnx.edge-connect.uk"
+        },
+        "xhttpSettings": {
+          "extra": {
+            "path": "/api/uploadFile/",
+            "scMaxEachPostBytes": "10000-12000",
+            "seqKey": "chunk_id",
+            "seqPlacement": "query",
+            "sessionIDKey": "X-Upload-Token",
+            "sessionIDPlacement": "header",
+            "sessionKey": "X-Upload-Token",
+            "sessionPlacement": "header",
+            "uplinkDataKey": "data",
+            "uplinkDataPlacement": "header",
+            "uplinkHTTPMethod": "GET",
+            "xPaddingHeader": "X-Client-Version",
+            "xPaddingKey": "hash",
+            "xPaddingMethod": "tokenish",
+            "xPaddingObfsMode": true,
+            "xPaddingPlacement": "queryInHeader",
+            "xmux": {
+              "cMaxReuseTimes": 800,
+              "hMaxRequestTimes": "5000-7000",
+              "hMaxReusableSecs": "1200-1800",
+              "maxConcurrency": "20-28",
+              "maxConnections": 0
+            }
+          },
+          "host": "zxg0ge.txnx.edge-connect.uk",
+          "mode": "packet-up",
+          "path": "/api/uploadFile/",
+          "scMaxConcurrentPosts": 10,
+          "scMaxEachPostBytes": 1000000,
+          "scMinPostsIntervalMs": 30
+        }
       },
       "tag": "proxy"
     },
@@ -339,7 +372,7 @@
       "statsOutboundUplink": true
     }
   },
-  "remarks": " полувайбкод shadowsoks[обновленный]",
+  "remarks": "вайбкод 2",
   "routing": {
     "domainStrategy": "IPIfNonMatch",
     "rules": [
@@ -352,46 +385,37 @@
       {
         "domain": [
           "domain:ru",
-          "domain:su",
           "domain:xn--p1ai",
-          "domain:yandex",
+          "domain:su",
+          "domain:moscow",
           "domain:vk.com",
-          "domain:vk.ru",
-          "domain:mail.ru",
-          "domain:gosuslugi.ru",
-          "domain:sberbank.ru",
-          "domain:tinkoff.ru",
-          "domain:ozon.ru",
-          "domain:wildberries.ru",
-          "domain:avito.ru"
+          "domain:yandex.com",
+          "domain:ya.ru"
         ],
         "outboundTag": "direct"
       },
       {
-        "ip": [
-          "127.0.0.0/8",
-          "10.0.0.0/8",
-          "172.16.0.0/12",
-          "192.168.0.0/16",
-          "169.254.0.0/16",
-          "::1/128",
-          "fc00::/7",
-          "fe80::/10"
+        "inboundTag": [
+          "socks"
         ],
-        "outboundTag": "direct"
-      },
-      {
-        "ip": [
-          "77.88.8.8"
-        ],
-        "port": "53",
-        "outboundTag": "direct"
+        "outboundTag": "proxy",
+        "port": "53"
       },
       {
         "ip": [
           "1.1.1.1"
         ],
-        "port": "53",
+        "outboundTag": "proxy",
+        "port": "53"
+      },
+      {
+        "ip": [
+          "8.8.8.8"
+        ],
+        "outboundTag": "direct",
+        "port": "53"
+      },
+      {
         "outboundTag": "proxy"
       }
     ]
