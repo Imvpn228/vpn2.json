@@ -207,7 +207,6 @@
   "stats": {}
 },
 
-
 {
   "dns": {
     "hosts": {
@@ -220,26 +219,11 @@
         "port": 53,
         "domains": [
           "domain:ru",
-          "domain:su",
+          "domain:рф",
           "domain:xn--p1ai",
-          "domain:mos.ru",
-          "domain:gosuslugi.ru",
-          "domain:sberbank.ru",
-          "domain:vtb.ru",
-          "domain:tinkoff.ru",
-          "domain:yandex.ru",
-          "domain:yandex.net",
-          "domain:mail.ru",
-          "domain:vk.com",
-          "domain:vk.ru",
-          "domain:ok.ru",
-          "domain:avito.ru",
-          "domain:wildberries.ru",
-          "domain:ozon.ru",
-          "domain:2gis.ru",
-          "domain:kp.ru",
-          "domain:rambler.ru"
-        ]
+          "domain:su"
+        ],
+        "skipFallback": true
       },
       "1.1.1.1"
     ]
@@ -260,8 +244,7 @@
           "tls",
           "quic"
         ],
-        "enabled": true,
-        "routeOnly": true
+        "enabled": true
       },
       "tag": "socks"
     },
@@ -283,46 +266,37 @@
   },
   "outbounds": [
     {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false,
-        "xudpConcurrency": 8,
-        "xudpProxyUDP443": ""
-      },
-      "protocol": "vless",
+      "protocol": "hysteria",
       "settings": {
-        "vnext": [
-          {
-            "address": "194.93.63.253",
-            "port": 443,
-            "users": [
-              {
-                "encryption": "none",
-                "flow": "xtls-rprx-vision",
-                "id": "7914b0c4-dbef-437c-8034-13f45ea204ea",
-                "level": 8,
-                "security": "auto"
-              }
-            ]
-          }
-        ]
+        "address": "46.8.210.117",
+        "port": 14231,
+        "version": 2
       },
       "streamSettings": {
-        "network": "tcp",
-        "realitySettings": {
-          "fingerprint": "firefox",
-          "publicKey": "GmZv3anSeAeHr_cMFKr-6MPLli-nyKNatnY6P3AFK00",
-          "serverName": "pl.bubahero.com",
-          "shortId": "9c2378562188c3cb",
-          "show": false,
-          "spiderX": "/"
+        "network": "hysteria",
+        "security": "tls",
+        "hysteriaSettings": {
+          "auth": "748804d5-f72d-48a1-b14c-faaf7cd3e6dc",
+          "version": 2
         },
-        "security": "reality",
-        "tcpSettings": {
-          "header": {
-            "type": "none"
+        "tlsSettings": {
+          "alpn": [
+            "h3"
+          ],
+          "serverName": "work.sywl2live.us",
+          "show": false
+        },
+        "finalmask": {
+          "quicParams": {
+            "congestion": "brutal"
           }
         }
+      },
+      "mux": {
+        "enabled": false,
+        "concurrency": -1,
+        "xudpConcurrency": 8,
+        "xudpProxyUDP443": ""
       },
       "tag": "proxy"
     },
@@ -363,7 +337,7 @@
       "statsOutboundUplink": true
     }
   },
-  "remarks": "вайбкод 2",
+  "remarks": "🇷🇺 Россия [Белый список]",
   "routing": {
     "domainStrategy": "IPIfNonMatch",
     "rules": [
@@ -375,41 +349,20 @@
       },
       {
         "domain": [
-          "domain:localhost",
-          "domain:local",
-          "domain:lan",
           "domain:ru",
-          "domain:su",
+          "domain:рф",
           "domain:xn--p1ai",
-          "domain:mos.ru",
-          "domain:gosuslugi.ru",
-          "domain:sberbank.ru",
-          "domain:vtb.ru",
-          "domain:tinkoff.ru",
-          "domain:yandex.ru",
-          "domain:yandex.net",
-          "domain:mail.ru",
-          "domain:vk.com",
-          "domain:vk.ru",
-          "domain:ok.ru",
-          "domain:avito.ru",
-          "domain:wildberries.ru",
-          "domain:ozon.ru",
-          "domain:2gis.ru",
-          "domain:kp.ru",
-          "domain:rambler.ru"
+          "domain:su"
         ],
         "outboundTag": "direct"
       },
       {
         "ip": [
-          "10.0.0.0/8",
-          "100.64.0.0/10",
           "127.0.0.0/8",
-          "169.254.0.0/16",
+          "10.0.0.0/8",
           "172.16.0.0/12",
           "192.168.0.0/16",
-          "224.0.0.0/4",
+          "169.254.0.0/16",
           "::1/128",
           "fc00::/7",
           "fe80::/10"
@@ -420,264 +373,13 @@
         "ip": [
           "77.88.8.8"
         ],
-        "outboundTag": "direct",
-        "port": "53"
-      },
-      {
-        "ip": [
-          "1.1.1.1"
-        ],
-        "outboundTag": "proxy",
-        "port": "53"
-      },
-      {
-        "inboundTag": [
-          "socks"
-        ],
-        "outboundTag": "proxy"
-      }
-    ]
-  },
-  "stats": {}
-},
-
-
-  {
-  "dns": {
-    "hosts": {
-      "domain:googleapis.cn": "googleapis.com"
-    },
-    "queryStrategy": "UseIP",
-    "servers": [
-      {
-        "address": "77.88.8.8",
-        "port": 53,
-        "domains": [
-          "domain:ru",
-          "domain:su",
-          "domain:xn--p1ai",
-          "domain:mos.ru",
-          "domain:gosuslugi.ru",
-          "domain:sberbank.ru",
-          "domain:vtb.ru",
-          "domain:tinkoff.ru",
-          "domain:yandex.ru",
-          "domain:yandex.net",
-          "domain:mail.ru",
-          "domain:vk.com",
-          "domain:vk.ru",
-          "domain:ok.ru",
-          "domain:avito.ru",
-          "domain:wildberries.ru",
-          "domain:ozon.ru",
-          "domain:2gis.ru",
-          "domain:kp.ru",
-          "domain:rambler.ru"
-        ]
-      },
-      "1.1.1.1",
-      {
-        "address": "8.8.8.8",
-        "port": 53
-      }
-    ]
-  },
-  "inbounds": [
-    {
-      "listen": "127.0.0.1",
-      "port": 10808,
-      "protocol": "socks",
-      "settings": {
-        "auth": "noauth",
-        "udp": true,
-        "userLevel": 8
-      },
-      "sniffing": {
-        "destOverride": [
-          "http",
-          "tls",
-          "quic"
-        ],
-        "enabled": true,
-        "routeOnly": true
-      },
-      "tag": "socks"
-    },
-    {
-      "listen": "127.0.0.1",
-      "port": 11111,
-      "protocol": "dokodemo-door",
-      "settings": {
-        "address": "127.0.0.1"
-      },
-      "tag": "metrics_in"
-    }
-  ],
-  "log": {
-    "loglevel": "warning"
-  },
-  "metrics": {
-    "tag": "metrics_out"
-  },
-  "outbounds": [
-    {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false,
-        "xudpConcurrency": 8,
-        "xudpProxyUDP443": ""
-      },
-      "protocol": "hysteria",
-      "settings": {
-        "address": "112.120.123.129",
-        "port": 443,
-        "version": 2
-      },
-      "streamSettings": {
-        "finalmask": {
-          "quicParams": {
-            "congestion": "brutal"
-          }
-        },
-        "hysteriaSettings": {
-          "auth": "3ee091ca-ab9c-11ef-a791-f23c9164ca5d",
-          "version": 2
-        },
-        "network": "hysteria",
-        "security": "tls",
-        "tlsSettings": {
-          "alpn": [
-            "h3"
-          ],
-          "serverName": "51a9914d-tpneo0-tpkogt-1ryup.hk3.hyhuawei.com",
-          "show": false
-        }
-      },
-      "tag": "proxy"
-    },
-    {
-      "protocol": "freedom",
-      "settings": {
-        "domainStrategy": "UseIP"
-      },
-      "tag": "direct"
-    },
-    {
-      "protocol": "blackhole",
-      "settings": {
-        "response": {
-          "type": "http"
-        }
-      },
-      "tag": "block"
-    }
-  ],
-  "policy": {
-    "levels": {
-      "0": {
-        "statsUserDownlink": true,
-        "statsUserUplink": true
-      },
-      "8": {
-        "connIdle": 300,
-        "downlinkOnly": 1,
-        "handshake": 4,
-        "uplinkOnly": 1
-      }
-    },
-    "system": {
-      "statsInboundDownlink": true,
-      "statsInboundUplink": true,
-      "statsOutboundDownlink": true,
-      "statsOutboundUplink": true
-    }
-  },
-  "remarks": "вайбкод 3",
-  "routing": {
-    "domainStrategy": "IPIfNonMatch",
-    "rules": [
-      {
-        "inboundTag": [
-          "metrics_in"
-        ],
-        "outboundTag": "metrics_out"
-      },
-      {
-        "domain": [
-          "domain:localhost",
-          "domain:local",
-          "domain:lan",
-          "domain:ru",
-          "domain:su",
-          "domain:xn--p1ai",
-          "domain:mos.ru",
-          "domain:gosuslugi.ru",
-          "domain:sberbank.ru",
-          "domain:vtb.ru",
-          "domain:tinkoff.ru",
-          "domain:yandex.ru",
-          "domain:yandex.net",
-          "domain:mail.ru",
-          "domain:vk.com",
-          "domain:vk.ru",
-          "domain:ok.ru",
-          "domain:avito.ru",
-          "domain:wildberries.ru",
-          "domain:ozon.ru",
-          "domain:2gis.ru",
-          "domain:kp.ru",
-          "domain:rambler.ru"
-        ],
-        "outboundTag": "direct"
-      },
-      {
-        "ip": [
-          "10.0.0.0/8",
-          "100.64.0.0/10",
-          "127.0.0.0/8",
-          "169.254.0.0/16",
-          "172.16.0.0/12",
-          "192.168.0.0/16",
-          "224.0.0.0/4",
-          "::1/128",
-          "fc00::/7",
-          "fe80::/10"
-        ],
-        "outboundTag": "direct"
-      },
-      {
-        "ip": [
-          "77.88.8.8",
-          "8.8.8.8"
-        ],
-        "outboundTag": "direct",
-        "port": "53"
-      },
-      {
-        "ip": [
-          "1.1.1.1"
-        ],
-        "outboundTag": "proxy",
-        "port": "53"
-      },
-      {
-        "inboundTag": [
-          "socks"
-        ],
         "port": "53",
-        "outboundTag": "proxy"
-      },
-      {
-        "inboundTag": [
-          "socks"
-        ],
-        "outboundTag": "proxy"
+        "outboundTag": "direct"
       }
     ]
   },
   "stats": {}
 },
-
 
   {
   "dns": {
