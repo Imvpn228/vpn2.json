@@ -303,7 +303,7 @@
             "statsOutboundUplink": true
         }
     },
-    "remarks": "🇨🇦 Канада [#РКП]",
+    "remarks": "🇨🇦  леха лох",
     "routing": {
         "domainStrategy": "IPIfNonMatch",
         "rules": [
