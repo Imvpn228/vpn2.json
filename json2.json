@@ -1138,7 +1138,7 @@
                 "network": "udp",
                 "outboundTag": "proxy"
             }
-        ]б
+        ]
     },
     "stats": {}
 },
