@@ -882,5 +882,235 @@
     ]
   },
   "stats": {}
+},
+
+  {
+    "dns": {
+        "hosts": {
+            "domain:googleapis.cn": "googleapis.com"
+        },
+        "queryStrategy": "UseIP",
+        "servers": [
+            "1.1.1.1",
+            {
+                "address": "1.1.1.1",
+                "domains": [],
+                "port": 53
+            },
+            {
+                "address": "8.8.8.8",
+                "domains": [],
+                "port": 53
+            }
+        ]
+    },
+    "inbounds": [
+        {
+            "listen": "127.0.0.1",
+            "port": 10808,
+            "protocol": "socks",
+            "settings": {
+                "auth": "noauth",
+                "udp": true,
+                "userLevel": 8
+            },
+            "sniffing": {
+                "destOverride": [
+                    "http",
+                    "tls",
+                    "quic"
+                ],
+                "enabled": true
+            },
+            "tag": "socks"
+        },
+        {
+            "listen": "127.0.0.1",
+            "port": 11111,
+            "protocol": "dokodemo-door",
+            "settings": {
+                "address": "127.0.0.1"
+            },
+            "tag": "metrics_in"
+        }
+    ],
+    "log": {
+        "loglevel": "warning"
+    },
+    "metrics": {
+        "tag": "metrics_out"
+    },
+    "outbounds": [
+        {
+            "mux": {
+                "concurrency": -1,
+                "enabled": false,
+                "xudpConcurrency": 8,
+                "xudpProxyUDP443": ""
+            },
+            "protocol": "vless",
+            "settings": {
+                "vnext": [
+                    {
+                        "address": "144.31.179.50",
+                        "port": 2053,
+                        "users": [
+                            {
+                                "encryption": "none",
+                                "id": "55813ab2-9e6d-46ce-9b11-fa0dd80e4c22",
+                                "level": 8,
+                                "security": "auto"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "streamSettings": {
+                "network": "xhttp",
+                "security": "tls",
+                "tlsSettings": {
+                    "alpn": [
+                        "h2"
+                    ],
+                    "fingerprint": "firefox",
+                    "publicKey": "",
+                    "serverName": "144.31.179.22",
+                    "shortId": "",
+                    "show": false,
+                    "spiderX": ""
+                },
+                "xhttpSettings": {
+                    "host": "stream.grandcdn.com",
+                    "mode": "auto",
+                    "path": "/assets/stream-7e92c4/",
+                    "scMaxConcurrentPosts": 10,
+                    "scMaxEachPostBytes": 1000000,
+                    "scMinPostsIntervalMs": 30
+                }
+            },
+            "tag": "proxy"
+        },
+        {
+            "protocol": "freedom",
+            "settings": {
+                "domainStrategy": "UseIP"
+            },
+            "tag": "direct"
+        },
+        {
+            "protocol": "blackhole",
+            "settings": {
+                "response": {
+                    "type": "http"
+                }
+            },
+            "tag": "block"
+        }
+    ],
+    "policy": {
+        "levels": {
+            "0": {
+                "statsUserDownlink": true,
+                "statsUserUplink": true
+            },
+            "8": {
+                "connIdle": 300,
+                "downlinkOnly": 1,
+                "handshake": 4,
+                "uplinkOnly": 1
+            }
+        },
+        "system": {
+            "statsInboundDownlink": true,
+            "statsInboundUplink": true,
+            "statsOutboundDownlink": true,
+            "statsOutboundUplink": true
+        }
+    },
+    "remarks": "🇸🇪 Швеция | 🔗 Каскад [#РКП]",
+    "routing": {
+        "domainStrategy": "IPIfNonMatch",
+        "rules": [
+            {
+                "inboundTag": [
+                    "metrics_in"
+                ],
+                "outboundTag": "metrics_out"
+            },
+            {
+                "domain": [
+                    "domain:ru",
+                    "domain:su",
+                    "domain:xn--p1ai",
+                    "domain:vk.com",
+                    "domain:vk.ru",
+                    "domain:vkvideo.ru",
+                    "domain:vkuser.net",
+                    "domain:vkusercontent.com",
+                    "domain:userapi.com",
+                    "domain:mail.ru",
+                    "domain:mycdn.me",
+                    "domain:list.ru",
+                    "domain:imgsmail.ru",
+                    "domain:yandex.ru",
+                    "domain:yandex.net",
+                    "domain:yandex.com",
+                    "domain:yandexcloud.net",
+                    "domain:ya.ru",
+                    "domain:ok.ru",
+                    "domain:gosuslugi.ru",
+                    "domain:mos.ru",
+                    "domain:nalog.ru",
+                    "domain:sberbank.ru",
+                    "domain:sber.ru",
+                    "domain:tinkoff.ru",
+                    "domain:vpb.ru",
+                    "domain:ozon.ru",
+                    "domain:wildberries.ru",
+                    "domain:avito.ru",
+                    "domain:rutube.ru",
+                    "domain:rambler.ru",
+                    "domain:ria.ru",
+                    "domain:tass.ru",
+                    "domain:kp.ru",
+                    "domain:2gis.ru",
+                    "domain:2gis.com",
+                    "domain:hh.ru",
+                    "domain:habr.com",
+                    "domain:vkteam.ru"
+                ],
+                "outboundTag": "direct"
+            },
+            {
+                "inboundTag": [
+                    "socks"
+                ],
+                "outboundTag": "proxy",
+                "port": "53"
+            },
+            {
+                "ip": [
+                    "1.1.1.1"
+                ],
+                "outboundTag": "proxy",
+                "port": "53"
+            },
+            {
+                "ip": [
+                    "8.8.8.8"
+                ],
+                "outboundTag": "direct",
+                "port": "53"
+            },
+            {
+                "network": [
+                    "tcp",
+                    "udp"
+                ],
+                "outboundTag": "proxy"
+            }
+        ]
+    },
+    "stats": {}
 }
 ]
