@@ -469,15 +469,24 @@
     "stats": {}
 },
   
-  {
+{
   "dns": {
     "hosts": {
       "domain:googleapis.cn": "googleapis.com"
     },
-    "queryStrategy": "UseIPv4",
+    "queryStrategy": "UseIP",
     "servers": [
       "1.1.1.1",
-      "8.8.8.8"
+      {
+        "address": "1.1.1.1",
+        "domains": [],
+        "port": 53
+      },
+      {
+        "address": "8.8.8.8",
+        "domains": [],
+        "port": 53
+      }
     ]
   },
   "inbounds": [
@@ -491,13 +500,12 @@
         "userLevel": 8
       },
       "sniffing": {
-        "enabled": true,
         "destOverride": [
           "http",
           "tls",
           "quic"
         ],
-        "routeOnly": false
+        "enabled": true
       },
       "tag": "socks"
     },
@@ -506,8 +514,7 @@
       "port": 11111,
       "protocol": "dokodemo-door",
       "settings": {
-        "address": "127.0.0.1",
-        "network": "tcp"
+        "address": "127.0.0.1"
       },
       "tag": "metrics_in"
     }
@@ -520,184 +527,22 @@
   },
   "outbounds": [
     {
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "135.125.94.174",
-            "port": 443,
-            "users": [
-              {
-                "id": "05f4db68-bc05-4ac7-b91e-7701ec3edd46",
-                "security": "auto",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision",
-                "level": 8
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "fingerprint": "firefox",
-          "serverName": "amp-api-edge.apps.apple.com",
-          "publicKey": "QYUZnHvvn68H6bmkrkRcuaZn386BChXx1dV3SoXSbCc",
-          "shortId": "ea3ab0fa6de644c8",
-          "spiderX": "/",
-          "show": false
-        },
-        "tcpSettings": {
-          "header": {
-            "type": "none"
-          },
-          "acceptProxyProtocol": false
-        },
-        "sockopt": {
-          "tcpFastOpen": true,
-          "tcpKeepAliveIdle": 30,
-          "tcpKeepAliveInterval": 15
-        }
-      },
       "mux": {
-        "enabled": false,
         "concurrency": -1,
+        "enabled": false,
         "xudpConcurrency": 8,
         "xudpProxyUDP443": ""
       },
-      "tag": "proxy"
-    },
-    {
-      "protocol": "freedom",
-      "settings": {
-        "domainStrategy": "UseIPv4"
-      },
-      "tag": "direct"
-    },
-    {
-      "protocol": "blackhole",
-      "settings": {
-        "response": {
-          "type": "http"
-        }
-      },
-      "tag": "block"
-    }
-  ],
-  "policy": {
-    "levels": {
-      "8": {
-        "connIdle": 300,
-        "handshake": 4,
-        "uplinkOnly": 1,
-        "downlinkOnly": 1,
-        "statsUserUplink": true,
-        "statsUserDownlink": true
-      }
-    },
-    "system": {
-      "statsInboundUplink": true,
-      "statsInboundDownlink": true,
-      "statsOutboundUplink": true,
-      "statsOutboundDownlink": true
-    }
-  },
-  "remarks": "🇫🇷 вайбкод 3",
-  "routing": {
-    "domainStrategy": "IPIfNonMatch",
-    "rules": [
-      {
-        "inboundTag": [
-          "metrics_in"
-        ],
-        "outboundTag": "metrics_out"
-      },
-      {
-        "ip": [
-          "127.0.0.0/8",
-          "10.0.0.0/8",
-          "172.16.0.0/12",
-          "192.168.0.0/16",
-          "169.254.0.0/16",
-          "geoip:private"
-        ],
-        "outboundTag": "direct"
-      },
-      {
-        "domain": [
-          "localhost",
-          "domain:localhost",
-          "domain:local"
-        ],
-        "outboundTag": "direct"
-      },
-      {
-        "ip": [
-          "1.1.1.1",
-          "8.8.8.8"
-        ],
-        "port": "53",
-        "outboundTag": "direct"
-      },
-      {
-        "inboundTag": [
-          "socks"
-        ],
-        "outboundTag": "proxy"
-      }
-    ]
-  },
-  "stats": {}
-},
-{
-  "dns": {
-    "hosts": {
-      "domain:googleapis.cn": "googleapis.com"
-    },
-    "servers": [
-      "1.1.1.1",
-      "8.8.8.8"
-    ],
-    "queryStrategy": "UseIPv4"
-  },
-  "inbounds": [
-    {
-      "listen": "127.0.0.1",
-      "port": 10808,
-      "protocol": "socks",
-      "settings": {
-        "auth": "noauth",
-        "udp": true,
-        "userLevel": 8
-      },
-      "sniffing": {
-        "enabled": true,
-        "destOverride": [
-          "http",
-          "tls",
-          "quic"
-        ]
-      },
-      "tag": "socks"
-    }
-  ],
-  "log": {
-    "loglevel": "warning"
-  },
-  "outbounds": [
-    {
       "protocol": "vless",
       "settings": {
         "vnext": [
           {
-            "address": "212.193.186.241",
-            "port": 9448,
+            "address": "67.159.6.242",
+            "port": 443,
             "users": [
               {
                 "encryption": "none",
-                "id": "e619af60-043e-4636-878e-0add35e36791",
+                "id": "7a9d9b1c-642b-4d77-a377-d371c00f8652",
                 "level": 8,
                 "security": "auto"
               }
@@ -713,25 +558,24 @@
           "initial_windows_size": 0,
           "multiMode": false,
           "permit_without_stream": false,
-          "serviceName": "sxlv9448"
+          "serviceName": "3e99d50d5740985d"
         },
         "network": "grpc",
-        "realitySettings": {
+        "security": "tls",
+        "tlsSettings": {
+          "alpn": [
+            "h2"
+          ],
           "fingerprint": "firefox",
-          "publicKey": "FQHucknbcDZArmJcsWHS8FEeVxooGL2jCRgf1yYK-ik",
-          "serverName": "dzen.ru",
-          "shortId": "7062de7476118c96",
-          "show": false,
-          "spiderX": "/"
-        },
-        "security": "reality"
+          "serverName": "portal.noordeno.space"
+        }
       },
       "tag": "proxy"
     },
     {
       "protocol": "freedom",
       "settings": {
-        "domainStrategy": "UseIPv4"
+        "domainStrategy": "UseIP"
       },
       "tag": "direct"
     },
@@ -747,6 +591,10 @@
   ],
   "policy": {
     "levels": {
+      "0": {
+        "statsUserDownlink": true,
+        "statsUserUplink": true
+      },
       "8": {
         "connIdle": 300,
         "downlinkOnly": 1,
@@ -761,40 +609,63 @@
       "statsOutboundUplink": true
     }
   },
-  "remarks": "🇱🇻 вайбкод 5 [#РКП]",
+  "remarks": "вайбкод 6 [обновленный]",
   "routing": {
     "domainStrategy": "IPIfNonMatch",
     "rules": [
+      {
+        "inboundTag": [
+          "metrics_in"
+        ],
+        "outboundTag": "metrics_out"
+      },
+      {
+        "domain": [
+          "domain:ru",
+          "domain:su",
+          "domain:рф",
+          "domain:xn--p1ai"
+        ],
+        "outboundTag": "direct"
+      },
       {
         "ip": [
           "127.0.0.0/8",
           "10.0.0.0/8",
           "172.16.0.0/12",
-          "192.168.0.0/16"
+          "192.168.0.0/16",
+          "::1/128"
         ],
         "outboundTag": "direct"
       },
       {
         "ip": [
-          "1.1.1.1",
-          "8.8.8.8"
+          "1.1.1.1"
         ],
-        "port": "53",
-        "outboundTag": "direct"
+        "outboundTag": "proxy",
+        "port": "53"
       },
       {
-        "domain": [
-          "localhost",
-          "domain:local",
-          "geosite:private"
+        "ip": [
+          "8.8.8.8"
         ],
-        "outboundTag": "direct"
+        "outboundTag": "direct",
+        "port": "53"
+      },
+      {
+        "inboundTag": [
+          "socks"
+        ],
+        "outboundTag": "proxy",
+        "port": "53"
       }
     ]
   },
   "stats": {}
 },
 
+
+  
 
 {
   "remarks": "🇦🇹 австрия [не вайбкод]",
