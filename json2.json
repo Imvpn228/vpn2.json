@@ -875,7 +875,7 @@
 },
 
 
- {
+  {
   "dns": {
     "hosts": {
       "domain:googleapis.cn": "googleapis.com"
@@ -955,12 +955,13 @@
       "settings": {
         "vnext": [
           {
-            "address": "95.163.181.175",
+            "address": "187.54.12.120",
             "port": 443,
             "users": [
               {
                 "encryption": "none",
-                "id": "e725656d-7b0f-4b2d-b1a0-88f88e9c2f1d",
+                "flow": "xtls-rprx-vision",
+                "id": "cee8abed-00ea-4c12-a93b-5cd907caed89",
                 "level": 8,
                 "security": "auto"
               }
@@ -969,52 +970,20 @@
         ]
       },
       "streamSettings": {
-        "network": "xhttp",
-        "security": "tls",
-        "tlsSettings": {
-          "alpn": [
-            "h2",
-            "http/1.1"
-          ],
+        "network": "tcp",
+        "realitySettings": {
           "fingerprint": "firefox",
-          "publicKey": "",
-          "serverName": "zxg0ge.txnx.edge-connect.uk",
-          "shortId": "",
+          "publicKey": "nkzC6rEOtAUzy1HRf41xUGqYtFFWbquZSX9yw68dEHs",
+          "serverName": "se02.static-s3.org",
+          "shortId": "2f5d85f8051704fa",
           "show": false,
-          "spiderX": ""
+          "spiderX": "/"
         },
-        "xhttpSettings": {
-          "extra": {
-            "path": "/api/uploadFile/",
-            "scMaxEachPostBytes": "10000-12000",
-            "seqKey": "chunk_id",
-            "seqPlacement": "query",
-            "sessionIDKey": "X-Upload-Token",
-            "sessionIDPlacement": "header",
-            "sessionKey": "X-Upload-Token",
-            "sessionPlacement": "header",
-            "uplinkDataKey": "data",
-            "uplinkDataPlacement": "header",
-            "uplinkHTTPMethod": "GET",
-            "xPaddingHeader": "X-Client-Version",
-            "xPaddingKey": "hash",
-            "xPaddingMethod": "tokenish",
-            "xPaddingObfsMode": true,
-            "xPaddingPlacement": "queryInHeader",
-            "xmux": {
-              "cMaxReuseTimes": 800,
-              "hMaxRequestTimes": "5000-7000",
-              "hMaxReusableSecs": "1200-1800",
-              "maxConcurrency": "20-28",
-              "maxConnections": 0
-            }
-          },
-          "host": "zxg0ge.txnx.edge-connect.uk",
-          "mode": "packet-up",
-          "path": "/api/uploadFile/",
-          "scMaxConcurrentPosts": 10,
-          "scMaxEachPostBytes": 1000000,
-          "scMinPostsIntervalMs": 30
+        "security": "reality",
+        "tcpSettings": {
+          "header": {
+            "type": "none"
+          }
         }
       },
       "tag": "proxy"
@@ -1056,7 +1025,7 @@
       "statsOutboundUplink": true
     }
   },
-  "remarks": " вайбкод 5",
+  "remarks": "вайбкод 5",
   "routing": {
     "domainStrategy": "IPIfNonMatch",
     "rules": [
