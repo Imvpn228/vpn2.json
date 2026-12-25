@@ -421,5 +421,212 @@
     ]
   },
   "stats": {}
+},
+
+{
+  "dns": {
+    "hosts": {
+      "domain:googleapis.cn": "googleapis.com"
+    },
+    "servers": [
+      {
+        "address": "77.88.8.8",
+        "domains": [
+          "domain:ru",
+          "domain:su",
+          "domain:xn--p1ai",
+          "domain:mos.ru",
+          "domain:moscow",
+          "domain:gosuslugi.ru",
+          "domain:sberbank.ru",
+          "domain:vtb.ru",
+          "domain:tinkoff.ru",
+          "domain:yandex.ru",
+          "domain:yandex.net",
+          "domain:mail.ru",
+          "domain:vk.ru",
+          "domain:vk.com",
+          "domain:ok.ru",
+          "domain:avito.ru",
+          "domain:wildberries.ru",
+          "domain:ozon.ru",
+          "domain:2gis.ru"
+        ]
+      },
+      "1.1.1.1"
+    ],
+    "queryStrategy": "UseIP"
+  },
+  "inbounds": [
+    {
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "auth": "noauth",
+        "udp": true,
+        "userLevel": 8
+      },
+      "sniffing": {
+        "destOverride": ["http", "tls", "quic"],
+        "enabled": true,
+        "routeOnly": true
+      },
+      "tag": "socks"
+    },
+    {
+      "listen": "127.0.0.1",
+      "port": 11111,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "address": "127.0.0.1"
+      },
+      "tag": "metrics_in"
+    }
+  ],
+  "log": {
+    "loglevel": "warning"
+  },
+  "metrics": {
+    "tag": "metrics_out"
+  },
+  "outbounds": [
+    {
+      "protocol": "hysteria",
+      "settings": {
+        "address": "112.120.123.129",
+        "port": 443,
+        "version": 2
+      },
+      "streamSettings": {
+        "finalmask": {
+          "quicParams": {
+            "congestion": "brutal"
+          }
+        },
+        "hysteriaSettings": {
+          "auth": "<AUTH_UUID>",
+          "version": 2
+        },
+        "network": "hysteria",
+        "security": "tls",
+        "tlsSettings": {
+          "alpn": ["h3"],
+          "serverName": "<SNI>",
+          "show": false
+        }
+      },
+      "mux": {
+        "enabled": false,
+        "concurrency": -1,
+        "xudpConcurrency": 8
+      },
+      "tag": "proxy"
+    },
+    {
+      "protocol": "freedom",
+      "settings": {
+        "domainStrategy": "UseIP"
+      },
+      "tag": "direct"
+    },
+    {
+      "protocol": "blackhole",
+      "settings": {
+        "response": {
+          "type": "http"
+        }
+      },
+      "tag": "block"
+    }
+  ],
+  "policy": {
+    "levels": {
+      "0": {
+        "statsUserDownlink": true,
+        "statsUserUplink": true
+      },
+      "8": {
+        "connIdle": 300,
+        "downlinkOnly": 1,
+        "handshake": 4,
+        "uplinkOnly": 1
+      }
+    },
+    "system": {
+      "statsInboundDownlink": true,
+      "statsInboundUplink": true,
+      "statsOutboundDownlink": true,
+      "statsOutboundUplink": true
+    }
+  },
+  "remarks": "вайбкод 3",
+  "routing": {
+    "domainStrategy": "IPIfNonMatch",
+    "rules": [
+      {
+        "inboundTag": ["metrics_in"],
+        "outboundTag": "metrics_out"
+      },
+      {
+        "domain": [
+          "domain:localhost",
+          "domain:local",
+          "domain:lan",
+          "domain:ru",
+          "domain:su",
+          "domain:xn--p1ai",
+          "domain:mos.ru",
+          "domain:moscow",
+          "domain:gosuslugi.ru",
+          "domain:sberbank.ru",
+          "domain:vtb.ru",
+          "domain:tinkoff.ru",
+          "domain:yandex.ru",
+          "domain:yandex.net",
+          "domain:mail.ru",
+          "domain:vk.ru",
+          "domain:vk.com",
+          "domain:ok.ru",
+          "domain:avito.ru",
+          "domain:wildberries.ru",
+          "domain:ozon.ru",
+          "domain:2gis.ru",
+          "domain:googleapis.cn"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "ip": [
+          "10.0.0.0/8",
+          "100.64.0.0/10",
+          "127.0.0.0/8",
+          "169.254.0.0/16",
+          "172.16.0.0/12",
+          "192.168.0.0/16",
+          "224.0.0.0/4",
+          "::1/128",
+          "fc00::/7",
+          "fe80::/10"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "ip": ["77.88.8.8"],
+        "outboundTag": "direct",
+        "port": "53"
+      },
+      {
+        "ip": ["1.1.1.1"],
+        "outboundTag": "proxy",
+        "port": "53"
+      },
+      {
+        "inboundTag": ["socks"],
+        "outboundTag": "proxy"
+      }
+    ]
+  },
+  "stats": {}
 }
 ]
