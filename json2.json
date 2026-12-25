@@ -156,7 +156,7 @@
       "statsOutboundUplink": true
     }
   },
-  "remarks": "Russian domains direct",
+  "remarks": "вайбкод 1",
   "routing": {
     "domainStrategy": "IPIfNonMatch",
     "domainMatcher": "hybrid",
