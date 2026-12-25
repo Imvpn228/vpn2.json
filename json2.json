@@ -498,6 +498,7 @@
     },
     "stats": {}
 },
+  
   {
   "dns": {
     "hosts": {
@@ -633,7 +634,7 @@
       "statsOutboundDownlink": true
     }
   },
-  "remarks": "🇫🇷 Франция [Улучшенный]",
+  "remarks": "🇫🇷 вайбкод 3",
   "routing": {
     "domainStrategy": "IPIfNonMatch",
     "rules": [
