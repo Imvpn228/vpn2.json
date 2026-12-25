@@ -609,7 +609,7 @@
       "statsOutboundUplink": true
     }
   },
-  "remarks": "вайбкод 6 [обновленный]",
+  "remarks": "вайбкод 3 [обновленный]",
   "routing": {
     "domainStrategy": "IPIfNonMatch",
     "rules": [
