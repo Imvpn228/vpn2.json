@@ -875,7 +875,7 @@
 },
 
 
-  {
+ {
   "dns": {
     "hosts": {
       "domain:googleapis.cn": "googleapis.com"
@@ -890,7 +890,6 @@
           "domain:su",
           "domain:xn--p1ai",
           "domain:yandex",
-          "domain:yandex.ru",
           "domain:vk.com",
           "domain:vk.ru",
           "domain:mail.ru",
@@ -900,8 +899,7 @@
           "domain:ozon.ru",
           "domain:wildberries.ru",
           "domain:avito.ru"
-        ],
-        "skipFallback": true
+        ]
       },
       {
         "address": "1.1.1.1",
@@ -957,12 +955,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "77.221.152.37",
+            "address": "95.163.181.175",
             "port": 443,
             "users": [
               {
                 "encryption": "none",
-                "id": "1353f129-c609-4bbe-bf24-ce0d54086aab",
+                "id": "e725656d-7b0f-4b2d-b1a0-88f88e9c2f1d",
                 "level": 8,
                 "security": "auto"
               }
@@ -972,19 +970,48 @@
       },
       "streamSettings": {
         "network": "xhttp",
-        "realitySettings": {
+        "security": "tls",
+        "tlsSettings": {
+          "alpn": [
+            "h2",
+            "http/1.1"
+          ],
           "fingerprint": "firefox",
-          "publicKey": "vS9gGGTh4a1VLtU4x30bkFLeSUJlRZ8yeXWlaQGsHXI",
-          "serverName": "fr2.onlysima.com",
-          "shortId": "0625e1adead69283",
+          "publicKey": "",
+          "serverName": "zxg0ge.txnx.edge-connect.uk",
+          "shortId": "",
           "show": false,
           "spiderX": ""
         },
-        "security": "reality",
         "xhttpSettings": {
-          "host": "",
+          "extra": {
+            "path": "/api/uploadFile/",
+            "scMaxEachPostBytes": "10000-12000",
+            "seqKey": "chunk_id",
+            "seqPlacement": "query",
+            "sessionIDKey": "X-Upload-Token",
+            "sessionIDPlacement": "header",
+            "sessionKey": "X-Upload-Token",
+            "sessionPlacement": "header",
+            "uplinkDataKey": "data",
+            "uplinkDataPlacement": "header",
+            "uplinkHTTPMethod": "GET",
+            "xPaddingHeader": "X-Client-Version",
+            "xPaddingKey": "hash",
+            "xPaddingMethod": "tokenish",
+            "xPaddingObfsMode": true,
+            "xPaddingPlacement": "queryInHeader",
+            "xmux": {
+              "cMaxReuseTimes": 800,
+              "hMaxRequestTimes": "5000-7000",
+              "hMaxReusableSecs": "1200-1800",
+              "maxConcurrency": "20-28",
+              "maxConnections": 0
+            }
+          },
+          "host": "zxg0ge.txnx.edge-connect.uk",
           "mode": "packet-up",
-          "path": "/api/v2/55f01013",
+          "path": "/api/uploadFile/",
           "scMaxConcurrentPosts": 10,
           "scMaxEachPostBytes": 1000000,
           "scMinPostsIntervalMs": 30
@@ -1029,7 +1056,7 @@
       "statsOutboundUplink": true
     }
   },
-  "remarks": " вайбкод 4",
+  "remarks": " вайбкод 5",
   "routing": {
     "domainStrategy": "IPIfNonMatch",
     "rules": [
@@ -1079,8 +1106,7 @@
       },
       {
         "ip": [
-          "1.1.1.1",
-          "8.8.8.8"
+          "1.1.1.1"
         ],
         "port": "53",
         "outboundTag": "proxy"
@@ -1095,61 +1121,5 @@
     ]
   },
   "stats": {}
-},
-
-"routing": {
-  "domainStrategy": "IPIfNonMatch",
-  "rules": [
-    {
-      "inboundTag": ["metrics_in"],
-      "outboundTag": "metrics_out"
-    },
-    {
-      "domain": [
-        "domain:ru",
-        "domain:su",
-        "domain:xn--p1ai",
-        "domain:yandex",
-        "domain:vk.com",
-        "domain:vk.ru",
-        "domain:mail.ru",
-        "domain:gosuslugi.ru",
-        "domain:sberbank.ru",
-        "domain:tinkoff.ru",
-        "domain:ozon.ru",
-        "domain:wildberries.ru",
-        "domain:avito.ru"
-      ],
-      "outboundTag": "direct"
-    },
-    {
-      "ip": [
-        "127.0.0.0/8",
-        "10.0.0.0/8",
-        "172.16.0.0/12",
-        "192.168.0.0/16",
-        "169.254.0.0/16",
-        "::1/128",
-        "fc00::/7",
-        "fe80::/10"
-      ],
-      "outboundTag": "direct"
-    },
-    {
-      "ip": ["77.88.8.8"],
-      "port": "53",
-      "outboundTag": "direct"
-    },
-    {
-      "ip": ["1.1.1.1"],
-      "port": "53",
-      "outboundTag": "proxy"
-    },
-    {
-      "inboundTag": ["socks"],
-      "port": "53",
-      "outboundTag": "proxy"
-    }
-  ]
 }
 ]
