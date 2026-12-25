@@ -500,7 +500,7 @@
       "statsOutboundUplink": true
     }
   },
-  "remarks": "🇳🇱 Нидерланды [#РКП]",
+  "remarks":" вайбкод 2 ",
   "routing": {
     "domainStrategy": "IPIfNonMatch",
     "rules": [
