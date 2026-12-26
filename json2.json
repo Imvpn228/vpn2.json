@@ -1161,11 +1161,38 @@
                 "port": 53,
                 "domains": [
                     "domain:ru",
-                    "domain:рф",
+                    "domain:su",
                     "domain:xn--p1ai",
-                    "domain:su"
-                ],
-                "skipFallback": true
+                    "domain:gosuslugi.ru",
+                    "domain:mos.ru",
+                    "domain:mosreg.ru",
+                    "domain:nalog.ru",
+                    "domain:russianpost.ru",
+                    "domain:sberbank.ru",
+                    "domain:tinkoff.ru",
+                    "domain:vtb.ru",
+                    "domain:alfabank.ru",
+                    "domain:ozon.ru",
+                    "domain:wildberries.ru",
+                    "domain:avito.ru",
+                    "domain:yandex.ru",
+                    "domain:yandex.net",
+                    "domain:ya.ru",
+                    "domain:vk.com",
+                    "domain:vk.ru",
+                    "domain:mail.ru",
+                    "domain:ok.ru",
+                    "domain:rambler.ru",
+                    "domain:dzen.ru",
+                    "domain:rutube.ru",
+                    "domain:2gis.ru",
+                    "domain:pochta.ru",
+                    "domain:mts.ru",
+                    "domain:megafon.ru",
+                    "domain:beeline.ru",
+                    "domain:tele2.ru",
+                    "domain:rostelecom.ru"
+                ]
             },
             "1.1.1.1"
         ]
@@ -1218,14 +1245,14 @@
             "settings": {
                 "vnext": [
                     {
-                        "address": "101.96.213.91",
-                        "port": 55590,
+                        "address": "57.128.164.21",
+                        "port": 80,
                         "users": [
                             {
                                 "alterId": 0,
                                 "encryption": "",
                                 "flow": "",
-                                "id": "0ce793cc-4078-4518-960a-892130488fd0",
+                                "id": "256889bd-87f7-4cb5-8842-c4fe42a11829",
                                 "level": 8,
                                 "security": "auto"
                             }
@@ -1234,12 +1261,14 @@
                 ]
             },
             "streamSettings": {
-                "network": "tcp",
+                "network": "ws",
                 "security": "none",
-                "tcpSettings": {
-                    "header": {
-                        "type": "none"
-                    }
+                "wsSettings": {
+                    "headers": {
+                        "Host": "https.http.www.net.com.ramseyv2.ir."
+                    },
+                    "host": "https.http.www.net.com.ramseyv2.ir.",
+                    "path": "/d3d3LmlyYW5ob3N0LmNvbQ==?ed=2560"
                 }
             },
             "tag": "proxy"
@@ -1271,7 +1300,7 @@
                 "connIdle": 300,
                 "downlinkOnly": 1,
                 "handshake": 4,
-                "uplinkOnly": 1
+                "uplipOnly": 1
             }
         },
         "system": {
@@ -1281,7 +1310,7 @@
             "statsOutboundUplink": true
         }
     },
-    "remarks": "vmess [Белый список РФ]",
+    "remarks": "vmess. — РФ whitelist",
     "routing": {
         "domainStrategy": "IPIfNonMatch",
         "rules": [
@@ -1294,9 +1323,37 @@
             {
                 "domain": [
                     "domain:ru",
-                    "domain:рф",
+                    "domain:su",
                     "domain:xn--p1ai",
-                    "domain:su"
+                    "domain:gosuslugi.ru",
+                    "domain:mos.ru",
+                    "domain:mosreg.ru",
+                    "domain:nalog.ru",
+                    "domain:russianpost.ru",
+                    "domain:sberbank.ru",
+                    "domain:tinkoff.ru",
+                    "domain:vtb.ru",
+                    "domain:alfabank.ru",
+                    "domain:ozon.ru",
+                    "domain:wildberries.ru",
+                    "domain:avito.ru",
+                    "domain:yandex.ru",
+                    "domain:yandex.net",
+                    "domain:ya.ru",
+                    "domain:vk.com",
+                    "domain:vk.ru",
+                    "domain:mail.ru",
+                    "domain:ok.ru",
+                    "domain:rambler.ru",
+                    "domain:dzen.ru",
+                    "domain:rutube.ru",
+                    "domain:2gis.ru",
+                    "domain:pochta.ru",
+                    "domain:mts.ru",
+                    "domain:megafon.ru",
+                    "domain:beeline.ru",
+                    "domain:tele2.ru",
+                    "domain:rostelecom.ru"
                 ],
                 "outboundTag": "direct"
             },
@@ -1304,6 +1361,7 @@
                 "ip": [
                     "127.0.0.0/8",
                     "10.0.0.0/8",
+                    "100.64.0.0/10",
                     "172.16.0.0/12",
                     "192.168.0.0/16",
                     "169.254.0.0/16",
@@ -1319,6 +1377,16 @@
                 ],
                 "port": "53",
                 "outboundTag": "direct"
+            },
+            {
+                "ip": [
+                    "1.1.1.1"
+                ],
+                "port": "53",
+                "outboundTag": "proxy"
+            },
+            {
+                "outboundTag": "proxy"
             }
         ]
     },
