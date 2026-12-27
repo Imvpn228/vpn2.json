@@ -1,248 +1,25 @@
 [
 
-        {
+       {
     "dns": {
         "hosts": {
             "domain:googleapis.cn": "googleapis.com"
         },
-        "queryStrategy": "UseIP",
+        "queryStrategy": "UseIPv4",
         "servers": [
-            "1.1.1.1",
             {
                 "address": "1.1.1.1",
-                "domains": [],
                 "port": 53
             },
             {
                 "address": "8.8.8.8",
-                "domains": [],
-                "port": 53
-            }
-        ]
-    },
-    "inbounds": [
-        {
-            "listen": "127.0.0.1",
-            "port": 10808,
-            "protocol": "socks",
-            "settings": {
-                "auth": "noauth",
-                "udp": true,
-                "userLevel": 8
-            },
-            "sniffing": {
-                "destOverride": [
-                    "http",
-                    "tls",
-                    "quic"
-                ],
-                "enabled": true
-            },
-            "tag": "socks"
-        },
-        {
-            "listen": "127.0.0.1",
-            "port": 11111,
-            "protocol": "dokodemo-door",
-            "settings": {
-                "address": "127.0.0.1"
-            },
-            "tag": "metrics_in"
-        }
-    ],
-    "log": {
-        "loglevel": "warning"
-    },
-    "metrics": {
-        "tag": "metrics_out"
-    },
-    "outbounds": [
-        {
-            "mux": {
-                "concurrency": -1,
-                "enabled": false,
-                "xudpConcurrency": 8,
-                "xudpProxyUDP443": ""
-            },
-            "protocol": "vless",
-            "settings": {
-                "vnext": [
-                    {
-                        "address": "185.86.145.82",
-                        "port": 52831,
-                        "users": [
-                            {
-                                "encryption": "none",
-                                "id": "a0c9ab15-4764-4a0f-ae79-490bc78b8091",
-                                "level": 8,
-                                "security": "auto"
-                            }
-                        ]
-                    }
+                "port": 53,
+                "domains": [
+                    "geosite:category-ru",
+                    "domain:ru",
+                    "domain:su",
+                    "domain:рф"
                 ]
-            },
-            "streamSettings": {
-                "network": "xhttp",
-                "security": "tls",
-                "tlsSettings": {
-                    "alpn": [],
-                    "fingerprint": "",
-                    "publicKey": "",
-                    "serverName": "origin.mtrxnet.click",
-                    "shortId": "",
-                    "show": false,
-                    "spiderX": ""
-                },
-                "xhttpSettings": {
-                    "extra": {
-                        "headers": {
-                            "Accept": "application/vnd.apijson,application/json,text/plain,*/*",
-                            "Accept-Language": "ru-RU,ru;q=0.9",
-                            "Cache-Control": "no-cache",
-                            "Pragma": "no-cache"
-                        },
-                        "mode": "stream-up",
-                        "serverMaxHeaderBytes": 32768,
-                        "xPaddingBytes": "48-256",
-                        "xPaddingHeader": "X-Rewrite-URL",
-                        "xPaddingKey": "q",
-                        "xPaddingMethod": "tokenish",
-                        "xPaddingObfsMode": true,
-                        "xPaddingPlacement": "queryInHeader",
-                        "xmux": {
-                            "cMaxReuseTimes": "48-128",
-                            "hKeepAlivePeriod": 15,
-                            "hMaxRequestTimes": "480-960",
-                            "hMaxReusableSecs": "900-2400",
-                            "maxConcurrency": "12-24"
-                        }
-                    },
-                    "host": "origin.mtrxnet.click",
-                    "mode": "stream-up",
-                    "path": "/api/articles/live",
-                    "scMaxConcurrentPosts": 10,
-                    "scMaxEachPostBytes": 1000000,
-                    "scMinPostsIntervalMs": 30
-                }
-            },
-            "tag": "proxy"
-        },
-        {
-            "protocol": "freedom",
-            "settings": {
-                "domainStrategy": "UseIP"
-            },
-            "tag": "direct"
-        },
-        {
-            "protocol": "blackhole",
-            "settings": {
-                "response": {
-                    "type": "http"
-                }
-            },
-            "tag": "block"
-        }
-    ],
-    "policy": {
-        "levels": {
-            "0": {
-                "statsUserDownlink": true,
-                "statsUserUplink": true
-            },
-            "8": {
-                "connIdle": 300,
-                "downlinkOnly": 1,
-                "handshake": 4,
-                "uplinkOnly": 1
-            }
-        },
-        "system": {
-            "statsInboundDownlink": true,
-            "statsInboundUplink": true,
-            "statsOutboundDownlink": true,
-            "statsOutboundUplink": true
-        }
-    },
-    "remarks": "🇩🇪 экстренный сервер ркн заблокировал все мои ip",
-    "routing": {
-        "domainStrategy": "IPIfNonMatch",
-        "rules": [
-            {
-                "inboundTag": [
-                    "metrics_in"
-                ],
-                "outboundTag": "metrics_out"
-            },
-            {
-                "type": "field",
-                "domain": [
-                    "regexp:\\\\.ru$",
-                    "regexp:\\\\.su$",
-                    "regexp:\\.xn--p1ai$"
-                ],
-                "outboundTag": "direct"
-            },
-            {
-                "type": "field",
-                "ip": [
-                    "127.0.0.0/8",
-                    "10.0.0.0/8",
-                    "172.16.0.0/12",
-                    "192.168.0.0/16",
-                    "::1/128"
-                ],
-                "outboundTag": "direct"
-            },
-            {
-                "inboundTag": [
-                    "socks"
-                ],
-                "outboundTag": "proxy",
-                "port": "53"
-            },
-            {
-                "ip": [
-                    "1.1.1.1"
-                ],
-                "outboundTag": "proxy",
-                "port": "53"
-            },
-            {
-                "ip": [
-                    "8.8.8.8"
-                ],
-                "outboundTag": "direct",
-                "port": "53"
-            }
-        ]
-    },
-    "stats": {}
-},
-
-
-
-
-
-
-
-{
-    "dns": {
-        "hosts": {
-            "domain:googleapis.cn": "googleapis.com"
-        },
-        "queryStrategy": "UseIP",
-        "servers": [
-            "1.1.1.1",
-            {
-                "address": "1.1.1.1",
-                "domains": [],
-                "port": 53
-            },
-            {
-                "address": "8.8.8.8",
-                "domains": [],
-                "port": 53
             }
         ]
     },
@@ -262,7 +39,8 @@
                     "tls",
                     "quic"
                 ],
-                "enabled": true
+                "enabled": true,
+                "routeOnly": true
             },
             "tag": "socks"
         },
@@ -284,45 +62,23 @@
     },
     "outbounds": [
         {
-            "mux": {
-                "concurrency": -1,
-                "enabled": false,
-                "xudpConcurrency": 8,
-                "xudpProxyUDP443": ""
-            },
-            "protocol": "vless",
+            "protocol": "shadowsocks",
             "settings": {
-                "vnext": [
+                "servers": [
                     {
-                        "address": "45.11.27.150",
-                        "port": 9443,
-                        "users": [
-                            {
-                                "encryption": "none",
-                                "flow": "xtls-rprx-vision",
-                                "id": "1cdf0464-f4f9-44a0-84b9-4e5056b0b678",
-                                "level": 8,
-                                "security": "auto"
-                            }
-                        ]
+                        "address": "178.83.209.81",
+                        "level": 1,
+                        "method": "aes-256-gcm",
+                        "ota": false,
+                        "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+                        "port": 19999
                     }
                 ]
             },
             "streamSettings": {
                 "network": "tcp",
-                "realitySettings": {
-                    "fingerprint": "firefox",
-                    "publicKey": "abH4b9yEL7YcPJ0MZI82N-L2Ej-YYSZjfvq5XfQSwGU",
-                    "serverName": "billing.xmove-play.top",
-                    "shortId": "",
-                    "show": false,
-                    "spiderX": "/"
-                },
-                "security": "reality",
-                "tcpSettings": {
-                    "header": {
-                        "type": "none"
-                    }
+                "sockopt": {
+                    "tcpFastOpen": true
                 }
             },
             "tag": "proxy"
@@ -330,7 +86,7 @@
         {
             "protocol": "freedom",
             "settings": {
-                "domainStrategy": "UseIP"
+                "domainStrategy": "UseIPv4"
             },
             "tag": "direct"
         },
@@ -364,7 +120,7 @@
             "statsOutboundUplink": true
         }
     },
-    "remarks": "🇳🇱 экстренный сервер 2",
+    "remarks": "вайбкод 1",
     "routing": {
         "domainStrategy": "IPIfNonMatch",
         "rules": [
@@ -375,42 +131,42 @@
                 "outboundTag": "metrics_out"
             },
             {
+                "ip": [
+                    "178.83.209.81"
+                ],
+                "outboundTag": "direct"
+            },
+            {
+                "ip": [
+                    "geoip:private"
+                ],
+                "outboundTag": "direct"
+            },
+            {
+                "domain": [
+                    "geosite:category-ru",
+                    "domain:ru",
+                    "domain:su",
+                    "domain:рф"
+                ],
+                "outboundTag": "direct"
+            },
+            {
+                "ip": [
+                    "geoip:ru"
+                ],
+                "outboundTag": "direct"
+            },
+            {
                 "inboundTag": [
                     "socks"
                 ],
-                "outboundTag": "proxy",
-                "port": "53"
+                "port": "53",
+                "outboundTag": "proxy"
             },
             {
-                "ip": [
-                    "1.1.1.1"
-                ],
-                "outboundTag": "proxy",
-                "port": "53"
-            },
-            {
-                "ip": [
-                    "8.8.8.8"
-                ],
-                "outboundTag": "direct",
-                "port": "53"
-            },
-            {
-                "type": "field",
-                "domain": [
-                    "domain:ru",
-                    "domain:su",
-                    "domain:рф",
-                    "domain:yandex.net",
-                    "domain:yandex.ru",
-                    "domain:vk.com",
-                    "domain:vk.ru",
-                    "domain:gosuslugi.ru",
-                    "domain:sberbank.ru",
-                    "domain:tinkoff.ru",
-                    "domain:qiwi.com"
-                ],
-                "outboundTag": "direct"
+                "network": "tcp,udp",
+                "outboundTag": "proxy"
             }
         ]
     },
