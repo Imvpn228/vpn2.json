@@ -1,62 +1,146 @@
 [
-"dns": {
-  "hosts": {
-    "domain:googleapis.cn": "googleapis.com"
+{
+  "dns": {
+    "hosts": {
+      "domain:googleapis.cn": "googleapis.com"
+    },
+    "queryStrategy": "UseIP",
+    "servers": [
+      {
+        "address": "77.88.8.8",
+        "port": 53,
+        "domains": [
+          "domain:ru",
+          "domain:su",
+          "domain:рф",
+          "domain:xn--p1ai",
+          "geosite:category-gov-ru",
+          "geosite:category-gov",
+          "geosite:ru"
+        ]
+      },
+      {
+        "address": "1.1.1.1",
+        "port": 53
+      }
+    ]
   },
-  "queryStrategy": "UseIP",
-  "servers": [
+  "inbounds": [
     {
-      "address": "77.88.8.8",
-      "port": 53,
-      "domains": [
-        "domain:ru",
-        "domain:su",
-        "domain:рф",
-        "geosite:tld-ru",
-        "geosite:category-gov-ru"
-      ]
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "auth": "noauth",
+        "udp": true,
+        "userLevel": 8
+      },
+      "sniffing": {
+        "destOverride": [
+          "http",
+          "tls",
+          "quic"
+        ],
+        "enabled": true
+      },
+      "tag": "socks"
     },
     {
-      "address": "1.1.1.1",
-      "port": 53
+      "listen": "127.0.0.1",
+      "port": 11111,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "address": "127.0.0.1"
+      },
+      "tag": "metrics_in"
     }
-  ]
-},
-"routing": {
-  "domainStrategy": "IPIfNonMatch",
-  "rules": [
+  ],
+  "log": {
+    "loglevel": "warning"
+  },
+  "metrics": {
+    "tag": "metrics_out"
+  },
+  "outbounds": [
     {
-      "inboundTag": ["metrics_in"],
-      "outboundTag": "metrics_out"
+      "mux": {
+        "concurrency": -1,
+        "enabled": false,
+        "xudpConcurrency": 8,
+        "xudpProxyUDP443": ""
+      },
+      "protocol": "hysteria",
+      "settings": {
+        "address": "84.38.185.57",
+        "port": 36109,
+        "version": 2
+      },
+      "streamSettings": {
+        "finalmask": {
+          "quicParams": {
+            "congestion": "brutal"
+          },
+          "udp": [
+            {
+              "settings": {
+                "password": "НОВЫЙ_SALAMANDER_PASSWORD"
+              },
+              "type": "salamander"
+            }
+          ]
+        },
+        "hysteriaSettings": {
+          "auth": "НОВЫЙ_HYSTERIA_AUTH_TOKEN",
+          "version": 2
+        },
+        "network": "hysteria",
+        "security": "tls",
+        "tlsSettings": {
+          "alpn": [
+            "h3"
+          ],
+          "serverName": "nl3.lumacache.com",
+          "show": false
+        }
+      },
+      "tag": "proxy"
     },
     {
-      "domain": [
-        "domain:localhost",
-        "domain:ru",
-        "domain:su",
-        "domain:рф",
-        "geosite:tld-ru",
-        "geosite:category-gov-ru"
-      ],
-      "outboundTag": "direct"
+      "protocol": "freedom",
+      "settings": {
+        "domainStrategy": "UseIP"
+      },
+      "tag": "direct"
     },
     {
-      "ip": [
-        "geoip:private",
-        "geoip:ru"
-      ],
-      "outboundTag": "direct"
-    },
-    {
-      "ip": ["77.88.8.8"],
-      "outboundTag": "direct",
-      "port": "53"
-    },
-    {
-      "ip": ["1.1.1.1"],
-      "outboundTag": "proxy",
-      "port": "53"
+      "protocol": "blackhole",
+      "settings": {
+        "response": {
+          "type": "http"
+        }
+      },
+      "tag": "block"
     }
-  ]
-}
+  ],
+  "policy": {
+    "levels": {
+      "0": {
+        "statsUserDownlink": true,
+        "statsUserUplink": true
+      },
+      "8": {
+        "connIdle": 300,
+        "downlinkOnly": 1,
+        "handshake": 4,
+        "uplinkOnly": 1
+      }
+    },
+    "system": {
+      "statsInboundDownlink": true,
+      "statsInboundUplink": true,
+      "statsOutboundDownlink": true,
+      "statsOutboundUplink": true
+    }
+  },
+  "remarks": "🇳🇱
 ]
