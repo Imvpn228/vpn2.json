@@ -555,5 +555,193 @@
     ]
   },
   "stats": {}
+},
+
+
+    {
+  "dns": {
+    "hosts": {
+      "domain:googleapis.cn": "googleapis.com"
+    },
+    "queryStrategy": "UseIP",
+    "servers": [
+      {
+        "address": "77.88.8.8",
+        "port": 53,
+        "domains": [
+          "regexp:(^|\\.)(ru|su|xn--p1ai)$"
+        ]
+      },
+      "1.1.1.1",
+      "8.8.8.8"
+    ]
+  },
+  "inbounds": [
+    {
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "auth": "noauth",
+        "udp": true,
+        "userLevel": 8
+      },
+      "sniffing": {
+        "destOverride": [
+          "http",
+          "tls",
+          "quic"
+        ],
+        "enabled": true
+      },
+      "tag": "socks"
+    },
+    {
+      "listen": "127.0.0.1",
+      "port": 11111,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "address": "127.0.0.1"
+      },
+      "tag": "metrics_in"
+    }
+  ],
+  "log": {
+    "loglevel": "warning"
+  },
+  "metrics": {
+    "tag": "metrics_out"
+  },
+  "outbounds": [
+    {
+      "protocol": "hysteria",
+      "settings": {
+        "address": "104.171.139.142",
+        "port": 3169,
+        "version": 2
+      },
+      "streamSettings": {
+        "finalmask": {
+          "quicParams": {
+            "congestion": "brutal"
+          },
+          "udp": [
+            {
+              "settings": {
+                "password": "NqD_gw7ZUq0ba6z2A4lsSASA"
+              },
+              "type": "salamander"
+            }
+          ]
+        },
+        "hysteriaSettings": {
+          "auth": "IKMerBjHDuENRo4CtammGa3ooPNFPpkq",
+          "version": 2
+        },
+        "network": "hysteria",
+        "security": "tls",
+        "tlsSettings": {
+          "alpn": [
+            "h3"
+          ],
+          "pinnedPeerCertSha256": "7e7223317b530bd91346e4e8356a1abe722a326d9db22c8d2bd246c174e9f0e5",
+          "serverName": "www.google.com",
+          "show": false
+        }
+      },
+      "tag": "proxy"
+    },
+    {
+      "protocol": "freedom",
+      "settings": {
+        "domainStrategy": "UseIP"
+      },
+      "tag": "direct"
+    },
+    {
+      "protocol": "blackhole",
+      "settings": {
+        "response": {
+          "type": "http"
+        }
+      },
+      "tag": "block"
+    }
+  ],
+  "policy": {
+    "levels": {
+      "0": {
+        "statsUserDownlink": true,
+        "statsUserUplink": true
+      },
+      "8": {
+        "connIdle": 300,
+        "downlinkOnly": 1,
+        "handshake": 4,
+        "uplinkOnly": 1
+      }
+    },
+    "system": {
+      "statsInboundDownlink": true,
+      "statsInboundUplink": true,
+      "statsOutboundDownlink": true,
+      "statsOutboundUplink": true
+    }
+  },
+  "remarks": "🇷🇺 Россия - белые спики",
+  "routing": {
+    "domainStrategy": "IPIfNonMatch",
+    "rules": [
+      {
+        "inboundTag": [
+          "metrics_in"
+        ],
+        "outboundTag": "metrics_out"
+      },
+      {
+        "port": "53",
+        "outboundTag": "direct"
+      },
+      {
+        "domain": [
+          "regexp:(^|\\.)(ru|su|xn--p1ai)$",
+          "domain:vk.com",
+          "domain:vk.ru",
+          "domain:mail.ru",
+          "domain:yandex.ru",
+          "domain:yandex.com",
+          "domain:yandex.net",
+          "domain:yandexcloud.net",
+          "domain:sberbank.ru",
+          "domain:tinkoff.ru",
+          "domain:gosuslugi.ru",
+          "domain:ozon.ru",
+          "domain:wildberries.ru",
+          "domain:avito.ru",
+          "domain:2gis.ru",
+          "domain:mos.ru",
+          "domain:mosreg.ru",
+          "domain:spb.ru",
+          "domain:rambler.ru",
+          "domain:ok.ru",
+          "domain:dzen.ru",
+          "domain:rutube.ru",
+          "domain:mk.ru",
+          "domain:lenta.ru",
+          "domain:ria.ru",
+          "domain:tass.ru",
+          "domain:gazeta.ru",
+          "domain:kp.ru",
+          "domain:hh.ru",
+          "domain:habr.com",
+          "domain:nalog.ru",
+          "domain:gismeteo.ru",
+          "domain:pochta.ru"
+        ],
+        "outboundTag": "direct"
+      }
+    ]
+  },
+  "stats": {}
 }
 ]
