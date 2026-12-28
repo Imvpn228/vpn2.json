@@ -313,7 +313,7 @@
       "statsOutboundUplink": true
     }
   },
-  "remarks": "Россия - белые списки",
+  "remarks": " 🇷🇺 Россия - белые списки",
   "routing": {
     "domainStrategy": "IPIfNonMatch",
     "rules": [
