@@ -1069,7 +1069,7 @@
             "statsOutboundUplink": true
         }
     },
-    "remarks": "🇩🇪 Германия gemini",
+    "remarks": "🇩🇪 Германия | 🔗 Каскад | швейцария - gemini/youtube",
     "routing": {
         "domainStrategy": "IPIfNonMatch",
         "rules": [
