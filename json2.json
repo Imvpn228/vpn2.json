@@ -178,29 +178,15 @@
 
 
 
-    {
+{
   "dns": {
     "hosts": {
       "domain:googleapis.cn": "googleapis.com"
     },
     "queryStrategy": "UseIP",
     "servers": [
-      {
-        "address": "77.88.8.8",
-        "port": 53,
-        "domains": [
-          "geosite:ru",
-          "geosite:category-ru",
-          "domain:ru",
-          "domain:рф"
-        ],
-        "skipFallback": true
-      },
-      {
-        "address": "1.1.1.1",
-        "port": 53,
-        "skipFallback": true
-      }
+      "77.88.8.8",
+      "1.1.1.1"
     ]
   },
   "inbounds": [
@@ -214,7 +200,11 @@
         "userLevel": 8
       },
       "sniffing": {
-        "destOverride": ["http", "tls", "quic"],
+        "destOverride": [
+          "http",
+          "tls",
+          "quic"
+        ],
         "enabled": true,
         "routeOnly": true
       },
@@ -238,211 +228,8 @@
   },
   "outbounds": [
     {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false,
-        "xudpConcurrency": 8,
-        "xudpProxyUDP443": ""
-      },
       "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "176.108.243.97",
-            "port": 9881,
-            "users": [
-              {
-                "encryption": "none",
-                "id": "277dd0f2-2a43-43bd-b5f1-a5c5d44c3124",
-                "level": 8,
-                "security": "auto"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "grpcSettings": {
-          "authority": "",
-          "health_check_timeout": 20,
-          "idle_timeout": 60,
-          "initial_windows_size": 0,
-          "multiMode": false,
-          "permit_without_stream": false,
-          "serviceName": "grpc-tunnel"
-        },
-        "network": "grpc",
-        "realitySettings": {
-          "fingerprint": "firefox",
-          "publicKey": "Dfgu8Ey0M8Hz4gXGZAwQ3H9jLt2HByVsjAOTWiuKDB0",
-          "serverName": "dl.google.com",
-          "shortId": "aabb",
-          "show": false,
-          "spiderX": "/"
-        },
-        "security": "reality"
-      },
-      "tag": "proxy"
-    },
-    {
-      "protocol": "freedom",
-      "settings": {
-        "domainStrategy": "UseIP"
-      },
-      "tag": "direct"
-    },
-    {
-      "protocol": "blackhole",
-      "settings": {
-        "response": {
-          "type": "http"
-        }
-      },
-      "tag": "block"
-    }
-  ],
-  "policy": {
-    "levels": {
-      "0": {
-        "statsUserDownlink": true,
-        "statsUserUplink": true
-      },
-      "8": {
-        "connIdle": 300,
-        "downlinkOnly": 1,
-        "handshake": 4,
-        "uplinkOnly": 1
-      }
-    },
-    "system": {
-      "statsInboundDownlink": true,
-      "statsInboundUplink": true,
-      "statsOutboundDownlink": true,
-      "statsOutboundUplink": true
-    }
-  },
-  "remarks": "🇩🇪 вайбкод 2",
-  "routing": {
-    "domainMatcher": "mph",
-    "domainStrategy": "IPIfNonMatch",
-    "rules": [
-      {
-        "inboundTag": ["metrics_in"],
-        "outboundTag": "metrics_out"
-      },
-      {
-        "ip": [
-          "geoip:private",
-          "127.0.0.0/8",
-          "10.0.0.0/8",
-          "172.16.0.0/12",
-          "192.168.0.0/16"
-        ],
-        "outboundTag": "direct"
-      },
-      {
-        "ip": ["geoip:ru"],
-        "outboundTag": "direct"
-      },
-      {
-        "domain": [
-          "geosite:private",
-          "geosite:ru",
-          "geosite:category-ru",
-          "domain:ru",
-          "domain:рф"
-        ],
-        "outboundTag": "direct"
-      },
-      {
-        "inboundTag": ["socks"],
-        "network": "tcp",
-        "outboundTag": "proxy"
-      },
-      {
-        "inboundTag": ["socks"],
-        "network": "udp",
-        "outboundTag": "proxy"
-      }
-    ]
-  },
-  "stats": {}
-},
-
-
-
-
-
-
-    {
-  "dns": {
-    "hosts": {
-      "domain:googleapis.cn": "googleapis.com"
-    },
-    "queryStrategy": "UseIP",
-    "servers": [
-      {
-        "address": "77.88.8.8",
-        "port": 53,
-        "domains": [
-          "geosite:ru",
-          "geosite:category-ru",
-          "domain:ru",
-          "domain:рф"
-        ]
-      },
-      {
-        "address": "1.1.1.1",
-        "port": 53,
-        "domains": [
-          "geosite:!ru",
-          "geosite:!category-ru"
-        ]
-      }
-    ]
-  },
-  "inbounds": [
-    {
-      "listen": "127.0.0.1",
-      "port": 10808,
-      "protocol": "socks",
-      "settings": {
-        "auth": "noauth",
-        "udp": true,
-        "userLevel": 8
-      },
-      "sniffing": {
-        "destOverride": ["http", "tls", "quic"],
-        "enabled": true,
-        "routeOnly": true
-      },
-      "tag": "socks"
-    },
-    {
-      "listen": "127.0.0.1",
-      "port": 11111,
-      "protocol": "dokodemo-door",
-      "settings": {
-        "address": "127.0.0.1"
-      },
-      "tag": "metrics_in"
-    }
-  ],
-  "log": {
-    "loglevel": "warning"
-  },
-  "metrics": {
-    "tag": "metrics_out"
-  },
-  "outbounds": [
-    {
-      "mux": {
-        "concurrency": -1,
-        "enabled": false,
-        "xudpConcurrency": 8,
-        "xudpProxyUDP443": ""
-      },
-      "protocol": "vless",
+      "tag": "proxy",
       "settings": {
         "vnext": [
           {
@@ -450,9 +237,9 @@
             "port": 443,
             "users": [
               {
+                "id": "e5026f6b-8e51-0094-b1ca-686110bac2b8",
                 "encryption": "none",
                 "flow": "xtls-rprx-vision",
-                "id": "e5026f6b-8e51-0094-b1ca-686110bac2b8",
                 "level": 8,
                 "security": "auto"
               }
@@ -462,38 +249,37 @@
       },
       "streamSettings": {
         "network": "tcp",
+        "security": "reality",
         "realitySettings": {
           "fingerprint": "firefox",
-          "publicKey": "4SRhL2kxxEazb36ZYHTjphunz5_94JKrl5GmByFaJEc",
           "serverName": "play2.snailwar.ru",
+          "publicKey": "4SRhL2kxxEazb36ZYHTjphunz5_94JKrl5GmByFaJEc",
           "shortId": "e7c41a90",
           "show": false,
           "spiderX": "/"
         },
-        "security": "reality",
         "tcpSettings": {
           "header": {
             "type": "none"
           }
         }
-      },
-      "tag": "proxy"
+      }
     },
     {
       "protocol": "freedom",
+      "tag": "direct",
       "settings": {
         "domainStrategy": "UseIP"
-      },
-      "tag": "direct"
+      }
     },
     {
       "protocol": "blackhole",
+      "tag": "block",
       "settings": {
         "response": {
           "type": "http"
         }
-      },
-      "tag": "block"
+      }
     }
   ],
   "policy": {
@@ -516,43 +302,46 @@
       "statsOutboundUplink": true
     }
   },
-  "remarks": "вайбкод 3
-        ",
+  "remarks": "🇷🇺 Россия — белый список",
   "routing": {
-    "domainMatcher": "mph",
     "domainStrategy": "IPIfNonMatch",
     "rules": [
       {
-        "inboundTag": ["metrics_in"],
+        "inboundTag": [
+          "metrics_in"
+        ],
         "outboundTag": "metrics_out"
       },
       {
         "ip": [
-          "geoip:private",
           "127.0.0.0/8",
           "10.0.0.0/8",
           "172.16.0.0/12",
-          "192.168.0.0/16"
+          "192.168.0.0/16",
+          "geoip:private"
         ],
         "outboundTag": "direct"
       },
       {
         "domain": [
-          "geosite:private",
-          "geosite:ru",
-          "geosite:category-ru",
           "domain:ru",
           "domain:su",
-          "domain:рф"
+          "domain:рф",
+          "geosite:private",
+          "geosite:ru"
         ],
         "outboundTag": "direct"
       },
       {
-        "ip": ["geoip:ru"],
+        "ip": [
+          "geoip:ru"
+        ],
         "outboundTag": "direct"
       },
       {
-        "protocol": ["bittorrent"],
+        "protocol": [
+          "bittorrent"
+        ],
         "outboundTag": "block"
       },
       {
