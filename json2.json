@@ -83,14 +83,14 @@
           "udp": [
             {
               "settings": {
-                "password": "НОВЫЙ_SALAMANDER_PASSWORD"
+                "password": "9bb2b3afa0f45b0a269b715272dfddf83fada486866b1d2f"
               },
               "type": "salamander"
             }
           ]
         },
         "hysteriaSettings": {
-          "auth": "НОВЫЙ_HYSTERIA_AUTH_TOKEN",
+          "auth": "1798670539:4d35323b-a292-4fc3-b61d-2d9dc5b51cfe:lZjQyqw25Ig4OsD1SaoOdeXfquAw56wka3ru_vqFayY",
           "version": 2
         },
         "network": "hysteria",
@@ -142,5 +142,57 @@
       "statsOutboundUplink": true
     }
   },
-  "remarks": "🇳🇱
+  "remarks": "| 🇷🇺 РФ — белый список",
+  "routing": {
+    "domainStrategy": "IPIfNonMatch",
+    "rules": [
+      {
+        "inboundTag": [
+          "metrics_in"
+        ],
+        "outboundTag": "metrics_out"
+      },
+      {
+        "domain": [
+          "geosite:private",
+          "domain:localhost",
+          "domain:local",
+          "domain:lan",
+          "domain:ru",
+          "domain:su",
+          "domain:рф",
+          "domain:xn--p1ai",
+          "geosite:tld-ru",
+          "geosite:category-gov-ru",
+          "geosite:category-gov",
+          "geosite:ru"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "ip": [
+          "geoip:private",
+          "geoip:ru"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "ip": [
+          "77.88.8.8"
+        ],
+        "outboundTag": "direct",
+        "port": "53"
+      },
+      {
+        "ip": [
+          "1.1.1.1",
+          "8.8.8.8"
+        ],
+        "outboundTag": "proxy",
+        "port": "53"
+      }
+    ]
+  },
+  "stats": {}
+}
 ]
