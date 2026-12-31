@@ -33,27 +33,37 @@
         "queryStrategy": "UseIPv4",
         "servers": [
             {
-                "address": "1.1.1.1",
-                "port": 53,
-                "domains": [
-                    "geosite:geolocation-!cn"
-                ],
-                "expectIPs": [
-                    "geoip:!ru"
-                ]
-            },
-            {
                 "address": "77.88.8.8",
                 "port": 53,
                 "domains": [
-                    "geosite:ru",
                     "domain:ru",
                     "domain:su",
-                    "domain:xn--p1ai"
-                ],
-                "expectIPs": [
-                    "geoip:ru"
+                    "domain:xn--p1ai",
+                    "domain:yandex.ru",
+                    "domain:yandex.net",
+                    "domain:vk.com",
+                    "domain:vk.ru",
+                    "domain:vkuser.net",
+                    "domain:ok.ru",
+                    "domain:mail.ru",
+                    "domain:gosuslugi.ru",
+                    "domain:nalog.gov.ru",
+                    "domain:sberbank.ru",
+                    "domain:tbank.ru",
+                    "domain:alfabank.ru",
+                    "domain:ozon.ru",
+                    "domain:wildberries.ru",
+                    "domain:wb.ru",
+                    "domain:avito.ru",
+                    "domain:2gis.ru",
+                    "domain:kinopoisk.ru",
+                    "domain:rutube.ru",
+                    "domain:max.ru"
                 ]
+            },
+            {
+                "address": "1.1.1.1",
+                "port": 53
             },
             "8.8.8.8"
         ]
@@ -147,29 +157,40 @@
             },
             {
                 "ip": [
+                    "127.0.0.0/8",
+                    "10.0.0.0/8",
+                    "172.16.0.0/12",
+                    "192.168.0.0/16",
+                    "169.254.0.0/16",
                     "45.43.206.135"
                 ],
                 "outboundTag": "direct"
             },
             {
-                "ip": [
-                    "geoip:private"
-                ],
-                "outboundTag": "direct"
-            },
-            {
                 "domain": [
-                    "geosite:private",
-                    "geosite:ru",
                     "domain:ru",
                     "domain:su",
-                    "domain:xn--p1ai"
-                ],
-                "outboundTag": "direct"
-            },
-            {
-                "ip": [
-                    "geoip:ru"
+                    "domain:xn--p1ai",
+                    "domain:yandex.ru",
+                    "domain:yandex.net",
+                    "domain:vk.com",
+                    "domain:vk.ru",
+                    "domain:vkuser.net",
+                    "domain:ok.ru",
+                    "domain:mail.ru",
+                    "domain:gosuslugi.ru",
+                    "domain:nalog.gov.ru",
+                    "domain:sberbank.ru",
+                    "domain:tbank.ru",
+                    "domain:alfabank.ru",
+                    "domain:ozon.ru",
+                    "domain:wildberries.ru",
+                    "domain:wb.ru",
+                    "domain:avito.ru",
+                    "domain:2gis.ru",
+                    "domain:kinopoisk.ru",
+                    "domain:rutube.ru",
+                    "domain:max.ru"
                 ],
                 "outboundTag": "direct"
             },
