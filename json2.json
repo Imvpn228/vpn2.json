@@ -2,74 +2,31 @@
 
 
 
-    
 {
-    "log": {
-        "loglevel": "warning"
-    },
-    "stats": {},
-    "policy": {
-        "levels": {
-            "0": {
-                "statsUserDownlink": true,
-                "statsUserUplink": true
-            },
-            "8": {
-                "connIdle": 300,
-                "downlinkOnly": 1,
-                "handshake": 4,
-                "uplinkOnly": 1
-            }
-        },
-        "system": {
-            "statsInboundDownlink": true,
-            "statsInboundUplink": true,
-            "statsOutboundDownlink": true,
-            "statsOutboundUplink": true
-        }
-    },
     "dns": {
         "hosts": {
-            "domain:googleapis.cn": "googleapis.com",
-            "dns.google": "8.8.8.8",
-            "one.one.one.one": "1.1.1.1"
+            "domain:googleapis.cn": "googleapis.com"
         },
         "queryStrategy": "UseIPv4",
         "servers": [
             {
-                "address": "77.88.8.8",
-                "port": 53,
+                "address": "https://1.1.1",
                 "domains": [
-                    "domain:ru",
-                    "domain:su",
-                    "domain:xn--p1ai",
-                    "domain:yandex.ru",
-                    "domain:yandex.net",
-                    "domain:vk.com",
-                    "domain:vk.ru",
-                    "domain:vkuser.net",
-                    "domain:ok.ru",
-                    "domain:mail.ru",
-                    "domain:gosuslugi.ru",
-                    "domain:nalog.gov.ru",
-                    "domain:sberbank.ru",
-                    "domain:tbank.ru",
-                    "domain:alfabank.ru",
-                    "domain:ozon.ru",
-                    "domain:wildberries.ru",
-                    "domain:wb.ru",
-                    "domain:avito.ru",
-                    "domain:2gis.ru",
-                    "domain:kinopoisk.ru",
-                    "domain:rutube.ru",
-                    "domain:max.ru"
+                    "geosite:geolocation-!cn"
                 ]
             },
             {
-                "address": "1.1.1.1",
-                "port": 53
+                "address": "77.88.8.8",
+                "domains": [
+                    "geosite:category-ru",
+                    "domain:ru",
+                    "domain:рф"
+                ],
+                "expectIPs": [
+                    "geoip:ru"
+                ]
             },
-            "8.8.8.8"
+            "1.1.1.1"
         ]
     },
     "inbounds": [
@@ -103,32 +60,49 @@
             "tag": "metrics_in"
         }
     ],
+    "log": {
+        "loglevel": "warning"
+    },
+    "metrics": {
+        "tag": "metrics_out"
+    },
     "outbounds": [
         {
-            "protocol": "shadowsocks",
+            "mux": {
+                "enabled": false
+            },
+            "protocol": "vless",
             "settings": {
-                "servers": [
+                "vnext": [
                     {
-                        "address": "45.43.206.135",
-                        "level": 1,
-                        "method": "aes-256-gcm",
-                        "ota": false,
-                        "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
-                        "port": 19999
+                        "address": "178.251.204.22",
+                        "port": 443, 
+                        "users": [
+                            {
+                                "encryption": "none",
+                                "flow": "xtls-rprx-vision",
+                                "id": "d685033d-1bc9-443a-ba10-e4b1ce9c3bd0",
+                                "level": 8
+                            }
+                        ]
                     }
                 ]
             },
             "streamSettings": {
                 "network": "tcp",
-                "sockopt": {
-                    "tcpNoDelay": true
+                "realitySettings": {
+                    "fingerprint": "chrome",
+                    "publicKey": "qTD5n8GkCYcA1bk4iUfstQvpIQKmfkGQB5o5Aq5RDD4",
+                    "serverName": "i.s-microsoft.com",
+                    "shortId": "a301b593",
+                    "spiderX": "/"
+                },
+                "security": "reality",
+                "tcpSettings": {
+                    "header": {
+                        "type": "none"
+                    }
                 }
-            },
-            "mux": {
-                "concurrency": -1,
-                "enabled": false,
-                "xudpConcurrency": 8,
-                "xudpProxyUDP443": ""
             },
             "tag": "proxy"
         },
@@ -149,8 +123,28 @@
             "tag": "block"
         }
     ],
+    "policy": {
+        "levels": {
+            "0": {
+                "statsUserDownlink": true,
+                "statsUserUplink": true
+            },
+            "8": {
+                "connIdle": 300,
+                "downlinkOnly": 1,
+                "handshake": 4,
+                "uplinkOnly": 1
+            }
+        },
+        "system": {
+            "statsInboundDownlink": true,
+            "statsInboundUplink": true,
+            "statsOutboundDownlink": true,
+            "statsOutboundUplink": true
+        }
+    },
+    "remarks": "server 1",
     "routing": {
-        "domainMatcher": "hybrid",
         "domainStrategy": "IPIfNonMatch",
         "rules": [
             {
@@ -160,41 +154,23 @@
                 "outboundTag": "metrics_out"
             },
             {
+                "outboundTag": "block",
+                "protocol": [
+                    "bittorrent"
+                ]
+            },
+            {
                 "ip": [
-                    "127.0.0.0/8",
-                    "10.0.0.0/8",
-                    "172.16.0.0/12",
-                    "192.168.0.0/16",
-                    "169.254.0.0/16",
-                    "45.43.206.135"
+                    "geoip:private",
+                    "geoip:ru"
                 ],
                 "outboundTag": "direct"
             },
             {
                 "domain": [
+                    "geosite:category-ru",
                     "domain:ru",
-                    "domain:su",
-                    "domain:xn--p1ai",
-                    "domain:yandex.ru",
-                    "domain:yandex.net",
-                    "domain:vk.com",
-                    "domain:vk.ru",
-                    "domain:vkuser.net",
-                    "domain:ok.ru",
-                    "domain:mail.ru",
-                    "domain:gosuslugi.ru",
-                    "domain:nalog.gov.ru",
-                    "domain:sberbank.ru",
-                    "domain:tbank.ru",
-                    "domain:alfabank.ru",
-                    "domain:ozon.ru",
-                    "domain:wildberries.ru",
-                    "domain:wb.ru",
-                    "domain:avito.ru",
-                    "domain:2gis.ru",
-                    "domain:kinopoisk.ru",
-                    "domain:rutube.ru",
-                    "domain:max.ru"
+                    "domain:рф"
                 ],
                 "outboundTag": "direct"
             },
@@ -202,34 +178,11 @@
                 "inboundTag": [
                     "socks"
                 ],
-                "port": "53",
-                "outboundTag": "proxy"
-            },
-            {
-                "ip": [
-                    "1.1.1.1",
-                    "8.8.8.8"
-                ],
-                "port": "53",
-                "outboundTag": "proxy"
-            },
-            {
-                "ip": [
-                    "77.88.8.8"
-                ],
-                "port": "53",
-                "outboundTag": "direct"
-            },
-            {
-                "network": "tcp,udp",
                 "outboundTag": "proxy"
             }
         ]
     },
-    "metrics": {
-        "tag": "metrics_out"
-    },
-    "remarks": "переход отменен github оставил репозиторий"
+    "stats": {}
 },
 
 
