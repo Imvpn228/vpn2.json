@@ -6,7 +6,4 @@ https://raw.githubusercontent.com/Imvpn228/vpn2.json/refs/heads/main/json2.json 
 
 
 
-КИБЕРНАСРАЛ ИЛИ РКН ЗАБЛОКАЛИ МНЕ IP ПОКА 1 ЭКСТРЕННЫЙ СЕРВАК В ТЕЧЕНИИ 48 ЧАСОВ ВСЕ ПОЧИНЮ
-
-
-КИБЕРНАСРАЛ иди НАХЕР
+сделал txt резерв
