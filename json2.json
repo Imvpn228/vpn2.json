@@ -208,72 +208,29 @@
     
 
 {
-    "log": {
-        "loglevel": "warning"
-    },
-    "stats": {},
-    "policy": {
-        "levels": {
-            "0": {
-                "statsUserDownlink": true,
-                "statsUserUplink": true
-            },
-            "8": {
-                "connIdle": 300,
-                "downlinkOnly": 1,
-                "handshake": 4,
-                "uplinkOnly": 1
-            }
-        },
-        "system": {
-            "statsInboundDownlink": true,
-            "statsInboundUplink": true,
-            "statsOutboundDownlink": true,
-            "statsOutboundUplink": true
-        }
-    },
     "dns": {
         "hosts": {
-            "domain:googleapis.cn": "googleapis.com",
-            "dns.google": "8.8.8.8",
-            "one.one.one.one": "1.1.1.1"
+            "domain:googleapis.cn": "googleapis.com"
         },
         "queryStrategy": "UseIPv4",
         "servers": [
             {
                 "address": "77.88.8.8",
-                "port": 53,
                 "domains": [
-                    "domain:ru",
-                    "domain:su",
-                    "domain:xn--p1ai",
-                    "domain:yandex.ru",
-                    "domain:yandex.net",
-                    "domain:vk.com",
-                    "domain:vk.ru",
-                    "domain:vkuser.net",
-                    "domain:ok.ru",
-                    "domain:mail.ru",
-                    "domain:gosuslugi.ru",
-                    "domain:nalog.gov.ru",
-                    "domain:sberbank.ru",
-                    "domain:tbank.ru",
-                    "domain:alfabank.ru",
-                    "domain:ozon.ru",
-                    "domain:wildberries.ru",
-                    "domain:wb.ru",
-                    "domain:avito.ru",
-                    "domain:2gis.ru",
-                    "domain:kinopoisk.ru",
-                    "domain:rutube.ru",
-                    "domain:max.ru"
-                ]
+                    "geosite:category-ru",
+                    "regexp:.*\\.ru$",
+                    "regexp:.*\\.su$",
+                    "regexp:.*\\.xn--p1ai$"
+                ],
+                "expectIPs": [
+                    "geoip:ru"
+                ],
+                "port": 53
             },
             {
                 "address": "1.1.1.1",
                 "port": 53
-            },
-            "8.8.8.8"
+            }
         ]
     },
     "inbounds": [
@@ -307,6 +264,12 @@
             "tag": "metrics_in"
         }
     ],
+    "log": {
+        "loglevel": "warning"
+    },
+    "metrics": {
+        "tag": "metrics_out"
+    },
     "outbounds": [
         {
             "mux": {
@@ -319,13 +282,12 @@
             "settings": {
                 "vnext": [
                     {
-                        "address": "84.75.64.108",
-                        "port": 443,
+                        "address": "103.27.157.212",
+                        "port": 8443,
                         "users": [
                             {
                                 "encryption": "none",
-                                "flow": "xtls-rprx-vision",
-                                "id": "45e66283-51ea-4184-8104-bef27b73b989",
+                                "id": "7f2d908f-9773-42fd-be7d-7c7ccc6682d7",
                                 "level": 8,
                                 "security": "auto"
                             }
@@ -334,20 +296,24 @@
                 ]
             },
             "streamSettings": {
-                "network": "tcp",
-                "realitySettings": {
-                    "fingerprint": "firefox",
-                    "publicKey": "WgZwocWa7C-smuu-d1SreoeSHICZ-MTilrIA5XQ0lmY",
-                    "serverName": "bcd707t.es21.hopnode.icu",
-                    "shortId": "44c5c40fa91e2b97",
+                "network": "xhttp",
+                "security": "tls",
+                "tlsSettings": {
+                    "alpn": [],
+                    "fingerprint": "chrome",
+                    "publicKey": "",
+                    "serverName": "de1.relaysurf.icu",
+                    "shortId": "",
                     "show": false,
-                    "spiderX": "/"
+                    "spiderX": ""
                 },
-                "security": "reality",
-                "tcpSettings": {
-                    "header": {
-                        "type": "none"
-                    }
+                "xhttpSettings": {
+                    "host": "",
+                    "mode": "packet-up",
+                    "path": "/connect",
+                    "scMaxConcurrentPosts": 10,
+                    "scMaxEachPostBytes": 1000000,
+                    "scMinPostsIntervalMs": 30
                 }
             },
             "tag": "proxy"
@@ -355,7 +321,7 @@
         {
             "protocol": "freedom",
             "settings": {
-                "domainStrategy": "UseIPv4"
+                "domainStrategy": "UseIP"
             },
             "tag": "direct"
         },
@@ -369,8 +335,28 @@
             "tag": "block"
         }
     ],
+    "policy": {
+        "levels": {
+            "0": {
+                "statsUserDownlink": true,
+                "statsUserUplink": true
+            },
+            "8": {
+                "connIdle": 300,
+                "downlinkOnly": 1,
+                "handshake": 4,
+                "uplinkOnly": 1
+            }
+        },
+        "system": {
+            "statsInboundDownlink": true,
+            "statsInboundUplink": true,
+            "statsOutboundDownlink": true,
+            "statsOutboundUplink": true
+        }
+    },
+    "remarks": "server 2",
     "routing": {
-        "domainMatcher": "hybrid",
         "domainStrategy": "IPIfNonMatch",
         "rules": [
             {
@@ -380,64 +366,44 @@
                 "outboundTag": "metrics_out"
             },
             {
-                "ip": [
-                    "127.0.0.0/8",
-                    "10.0.0.0/8",
-                    "172.16.0.0/12",
-                    "192.168.0.0/16",
-                    "169.254.0.0/16",
-                    "84.75.64.108"
-                ],
-                "outboundTag": "direct"
-            },
-            {
                 "domain": [
-                    "domain:ru",
-                    "domain:su",
-                    "domain:xn--p1ai",
-                    "domain:yandex.ru",
-                    "domain:yandex.net",
-                    "domain:vk.com",
-                    "domain:vk.ru",
-                    "domain:vkuser.net",
-                    "domain:ok.ru",
-                    "domain:mail.ru",
-                    "domain:gosuslugi.ru",
-                    "domain:nalog.gov.ru",
-                    "domain:sberbank.ru",
-                    "domain:tbank.ru",
-                    "domain:alfabank.ru",
-                    "domain:ozon.ru",
-                    "domain:wildberries.ru",
-                    "domain:wb.ru",
-                    "domain:avito.ru",
-                    "domain:2gis.ru",
-                    "domain:kinopoisk.ru",
-                    "domain:rutube.ru",
-                    "domain:max.ru"
+                    "geosite:category-ads-all"
                 ],
-                "outboundTag": "direct"
-            },
-            {
-                "inboundTag": [
-                    "socks"
-                ],
-                "port": "53",
-                "outboundTag": "proxy"
+                "outboundTag": "block"
             },
             {
                 "ip": [
-                    "1.1.1.1",
-                    "8.8.8.8"
+                    "geoip:private"
                 ],
-                "port": "53",
-                "outboundTag": "proxy"
+                "outboundTag": "direct"
             },
             {
                 "ip": [
                     "77.88.8.8"
                 ],
-                "port": "53",
+                "outboundTag": "direct",
+                "port": "53"
+            },
+            {
+                "ip": [
+                    "1.1.1.1"
+                ],
+                "outboundTag": "proxy",
+                "port": "53"
+            },
+            {
+                "domain": [
+                    "geosite:category-ru",
+                    "regexp:.*\\.ru$",
+                    "regexp:.*\\.su$",
+                    "regexp:.*\\.xn--p1ai$"
+                ],
+                "outboundTag": "direct"
+            },
+            {
+                "ip": [
+                    "geoip:ru"
+                ],
                 "outboundTag": "direct"
             },
             {
@@ -446,12 +412,12 @@
             }
         ]
     },
-    "metrics": {
-        "tag": "metrics_out"
-    },
-    "remarks": "server 2"
+    "stats": {}
 },
 
+
+
+    
     {
   "log": {
     "loglevel": "warning"
