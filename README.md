@@ -6,4 +6,5 @@ https://raw.githubusercontent.com/Imvpn228/vpn2.json/refs/heads/main/json2.json 
 
 
 
-сделал txt резерв
+сделал txt резерв ссылка для happ и других любых конфигураторов
+: https://raw.githubusercontent.com/Imvpn228/vpn2.json/refs/heads/main/txt.txt
