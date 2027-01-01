@@ -1,7 +1,6 @@
 [
 
 
-
 {
     "dns": {
         "hosts": {
@@ -10,23 +9,21 @@
         "queryStrategy": "UseIPv4",
         "servers": [
             {
-                "address": "https://1.1.1",
-                "domains": [
-                    "geosite:geolocation-!cn"
-                ]
-            },
-            {
                 "address": "77.88.8.8",
                 "domains": [
                     "geosite:category-ru",
-                    "domain:ru",
-                    "domain:рф"
+                    "regexp:.*\\.ru$",
+                    "regexp:.*\\.xn--p1ai$"
                 ],
                 "expectIPs": [
                     "geoip:ru"
-                ]
+                ],
+                "port": 53
             },
-            "1.1.1.1"
+            {
+                "address": "1.1.1.1",
+                "port": 53
+            }
         ]
     },
     "inbounds": [
@@ -69,20 +66,23 @@
     "outbounds": [
         {
             "mux": {
-                "enabled": false
+                "concurrency": -1,
+                "enabled": false,
+                "xudpConcurrency": 8,
+                "xudpProxyUDP443": ""
             },
             "protocol": "vless",
             "settings": {
                 "vnext": [
                     {
                         "address": "178.251.204.22",
-                        "port": 443, 
+                        "port": 8443,
                         "users": [
                             {
                                 "encryption": "none",
-                                "flow": "xtls-rprx-vision",
                                 "id": "d685033d-1bc9-443a-ba10-e4b1ce9c3bd0",
-                                "level": 8
+                                "level": 8,
+                                "security": "auto"
                             }
                         ]
                     }
@@ -95,7 +95,8 @@
                     "publicKey": "qTD5n8GkCYcA1bk4iUfstQvpIQKmfkGQB5o5Aq5RDD4",
                     "serverName": "i.s-microsoft.com",
                     "shortId": "a301b593",
-                    "spiderX": "/"
+                    "show": false,
+                    "spiderX": "/1e9c9ad108120f0"
                 },
                 "security": "reality",
                 "tcpSettings": {
@@ -109,7 +110,7 @@
         {
             "protocol": "freedom",
             "settings": {
-                "domainStrategy": "UseIPv4"
+                "domainStrategy": "UseIP"
             },
             "tag": "direct"
         },
@@ -143,7 +144,7 @@
             "statsOutboundUplink": true
         }
     },
-    "remarks": "server 1",
+    "remarks": "Server 1",
     "routing": {
         "domainStrategy": "IPIfNonMatch",
         "rules": [
@@ -154,30 +155,48 @@
                 "outboundTag": "metrics_out"
             },
             {
-                "outboundTag": "block",
-                "protocol": [
-                    "bittorrent"
-                ]
+                "domain": [
+                    "geosite:category-ads-all"
+                ],
+                "outboundTag": "block"
             },
             {
                 "ip": [
-                    "geoip:private",
+                    "geoip:private"
+                ],
+                "outboundTag": "direct"
+            },
+            {
+                "ip": [
+                    "77.88.8.8"
+                ],
+                "outboundTag": "direct",
+                "port": "53"
+            },
+            {
+                "ip": [
+                    "1.1.1.1"
+                ],
+                "outboundTag": "proxy",
+                "port": "53"
+            },
+            {
+                "domain": [
+                    "geosite:category-ru",
+                    "regexp:.*\\.ru$",
+                    "regexp:.*\\.su$",
+                    "regexp:.*\\.xn--p1ai$"
+                ],
+                "outboundTag": "direct"
+            },
+            {
+                "ip": [
                     "geoip:ru"
                 ],
                 "outboundTag": "direct"
             },
             {
-                "domain": [
-                    "geosite:category-ru",
-                    "domain:ru",
-                    "domain:рф"
-                ],
-                "outboundTag": "direct"
-            },
-            {
-                "inboundTag": [
-                    "socks"
-                ],
+                "network": "tcp,udp",
                 "outboundTag": "proxy"
             }
         ]
@@ -185,6 +204,8 @@
     "stats": {}
 },
 
+
+    
 
 {
     "log": {
